@@ -30,12 +30,19 @@ input,select,textarea{background:#0b2944;border-color:#45708a;color:#f0fbff;min-
 @media(max-width:600px){main{padding:12px}.brand img{width:52px;height:52px}.brand{gap:10px}.brand p{font-size:11px}.tabs{position:sticky;top:0;z-index:5;background:#061a2ce8;backdrop-filter:blur(14px);padding:10px 0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:12px}.metric strong{font-size:clamp(18px,5vw,25px)}.cal-grid{grid-template-columns:1fr}.cal-day{min-height:41px}}
 @media print{body{background:white;color:black}.card,.metric{background:white;color:black;box-shadow:none}.metric strong{color:black}table{color:black}}
 </style></head>
-<body><header><div class="brand"><img src="icon-192.png" alt="" width="64" height="64"><div><h1>BustaPaga <span>Control</span></h1><p>Archivio privato, confronti e verifiche dei cedolini · Versione 2.0</p></div></div></header>
+<body><header><div class="brand"><img src="icon-192.png" alt="" width="64" height="64"><div><h1>BustaPaga <span>Control</span></h1><p>Archivio privato, confronti e verifiche dei cedolini · Versione 2.1</p></div></div></header>
 <main>
 <nav class="tabs" aria-label="Sezioni">
 <button data-tab="dashboard" class="active">Panoramica</button><button data-tab="illness">Malattia</button><button data-tab="vacation">Ferie e permessi</button><button data-tab="calendar">Calendario</button><button data-tab="archive">Archivio</button><button data-tab="checks">Controlli</button><button data-tab="import">Importa</button><button data-tab="settings">Dati e privacy</button>
 </nav>
 <section id="dashboard" class="panel">
+<div class="card" id="welcome" style="display:none;background:linear-gradient(130deg,#103854,#06263a);border:1px solid #21b6c4;padding:24px">
+<div style="font-size:38px" aria-hidden="true">📄✨</div>
+<h2 style="font-size:25px">Inizia dalle tue buste paga</h2>
+<p>Carica i PDF dei cedolini e scopri stipendi, malattia, ferie, permessi e andamento annuale. Puoi selezionare più mesi insieme.</p>
+<div class="actions"><button id="welcomeImport" style="background:linear-gradient(90deg,#00a6d9,#00cfb9);color:#062538;font-weight:800;padding:15px 20px">📤 Carica buste paga</button><button id="welcomeRestore" class="secondary">♻️ Ripristina backup</button></div>
+<p class="small" style="opacity:.8">🔒 I cedolini restano nel tuo dispositivo, non su GitHub.</p></div>
+<div class="card" id="incomplete" style="display:none"><h2>Completa il tuo archivio</h2><p id="missingMonths"></p><button id="missingImport">Aggiungi i mesi mancanti</button></div>
 <div class="card"><h2>Riepilogo</h2><div class="fields"><div><label for="year">Anno</label><select id="year"></select></div></div><div class="grid" id="metrics"></div></div>
 <div class="card"><h2>Andamento dello stipendio netto</h2><div id="chart"></div></div>
 <div class="card"><h2>Confronto mensile</h2><div class="scroll"><table><thead><tr><th>Mese</th><th>Netto</th><th>Competenze</th><th>Trattenute</th><th>Ferie residue</th><th>Esito</th></tr></thead><tbody id="comparison"></tbody></table></div></div>
@@ -175,6 +182,9 @@ return a}
 function yearRecords(){let y=+$('year').value;return records.filter(r=>r.year===y).sort((a,b)=>(a.month||0)-(b.month||0))}
 function render(){let years=[...new Set(records.map(r=>r.year).filter(Boolean))].sort((a,b)=>b-a);if(!years.length)years=[2026];let prev=$('year').value;$('year').replaceChildren();for(let y of years){let o=document.createElement('option');o.value=y;o.textContent=y;$('year').append(o)}$('year').value=years.includes(+prev)?prev:years[0];renderData()}
 function renderData(){let rs=yearRecords(),valid=rs.filter(r=>Number.isFinite(r.fields.net)),sum=valid.reduce((s,r)=>s+r.fields.net,0),avg=valid.length?sum/valid.length:null;
+$('welcome').style.display=records.length===0?'block':'none';
+$('incomplete').style.display=rs.length>0&&rs.length<12?'block':'none';
+if(rs.length>0&&rs.length<12){let present=new Set(rs.map(r=>r.month));$('missingMonths').textContent='Mancano: '+MONTHS.filter((_,i)=>!present.has(i+1)).join(', ')+'. Puoi aggiungere i PDF senza perdere quelli già presenti.';}
 let last=rs.at(-1),holiday=last&&Number.isFinite(last.fields.holidayPrev)&&Number.isFinite(last.fields.holidayIndividual)?last.fields.holidayPrev+last.fields.holidayIndividual:null;
 let metrics=[['Cedolini',rs.length],['Totale netti',valid.length?euro(sum):'—'],['Media netta',euro(avg)],['Ferie residue ultimo cedolino',holiday==null?'—':fmt(holiday)+' giorni']];
 $('metrics').innerHTML=metrics.map(([k,v])=>'<div class="metric">'+safe(k)+'<strong>'+safe(v)+'</strong></div>').join('');
@@ -255,6 +265,10 @@ $('clear').onclick=async()=>{if(confirm('Cancellare DEFINITIVAMENTE tutti i cedo
 $('print').onclick=()=>{document.querySelector('[data-tab="dashboard"]').click();setTimeout(()=>window.print(),100)};
 $('year').onchange=renderData;
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab))});
+function openTab(name){const b=document.querySelector('[data-tab="'+name+'"]');if(b){b.click();window.scrollTo({top:0,behavior:'smooth'})}}
+$('welcomeImport').onclick=()=>openTab('import');
+$('welcomeRestore').onclick=()=>{openTab('settings');$('restore').scrollIntoView({behavior:'smooth',block:'center'})};
+$('missingImport').onclick=()=>openTab('import');
 const drop=$('drop');drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag')};drop.ondragleave=()=>drop.classList.remove('drag');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');$('files').files=e.dataTransfer.files};
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 load().catch(e=>{$('status').textContent='Archivio locale non disponibile: '+e.message});
