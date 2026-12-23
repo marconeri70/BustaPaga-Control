@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07182c"><meta name="description" content="Analisi privata e confronto cedolini paga">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>BustaPaga Control</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#142a3e;background:#f1f5f9}
+*{box-sizing:border-box}body{margin:0}header{background:#102a43;color:#fff;padding:22px max(16px,calc((100vw - 1100px)/2))}header h1{margin:0;font-size:26px}header p{margin:7px 0 0;color:#c5d9e8}
+main{max-width:1100px;margin:auto;padding:16px}.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}.tabs button{white-space:nowrap;background:#e2e8f0;color:#17324b}.tabs button.active{background:#1465a4;color:white}
+button,.button{border:0;border-radius:9px;padding:10px 14px;background:#1465a4;color:white;cursor:pointer;font:inherit;font-weight:600}button.secondary{background:#e2e8f0;color:#17324b}button.danger{background:#9e3540}button:disabled{opacity:.5;cursor:default}
+.card{background:#fff;border:1px solid #e0e8ef;border-radius:15px;padding:19px;margin-bottom:15px;box-shadow:0 2px 9px #102a4309}
+h2{font-size:20px;margin:0 0 13px}h3{font-size:16px;margin:14px 0 8px}p{line-height:1.55}.muted{color:#607185}.small{font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.metric{background:#eff6fc;border-radius:12px;padding:15px}.metric strong{display:block;font-size:23px;margin-top:5px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}th,td{text-align:left;padding:10px;border-bottom:1px solid #e5ebf1}th{background:#eef4f9;position:sticky;top:0}tr:hover td{background:#f8fbfd}
+input,select,textarea{font:inherit;border:1px solid #b9c9d6;border-radius:8px;padding:9px;background:#fff;max-width:100%}input[type=file]{width:100%}label{display:block;font-size:13px;font-weight:600;margin:9px 0 4px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.ok{color:#13734b}.warn{color:#a05a0a}.bad{color:#a82d38}.pill{display:inline-block;border-radius:999px;padding:3px 8px;background:#e7edf4;font-size:12px}details{border-bottom:1px solid #e4ebf2;padding:10px 0}summary{cursor:pointer;font-weight:600}pre{white-space:pre-wrap;word-break:break-word;max-height:300px;overflow:auto;background:#f5f8fb;padding:12px;border-radius:8px;font-size:12px}
+.cal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px;margin-top:16px}.cal-month{border:1px solid #dce5ed;border-radius:12px;padding:12px}.cal-month h3{margin:0 0 9px}.cal-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.cal-days span{text-align:center;font-size:11px;color:#607185}.cal-day{padding:7px 0;min-width:0;font-size:12px;border-radius:6px;background:#f0f5f9;color:#16344d}.cal-day.sick{background:#f8d4d7;color:#7e1926}.cal-day.vacation{background:#c9e6fa;color:#06436d}.cal-day.rol{background:#fff0b5;color:#694800}.cal-month .month-flags{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}.month-flag{font-size:11px;border-radius:6px;padding:4px 7px;font-weight:650}.month-flag.sick{background:#f8d4d7;color:#7e1926}.month-flag.vacation{background:#c9e6fa;color:#06436d}.month-flag.rol{background:#fff0b5;color:#694800}.cal-day.multiple{outline:2px solid #374151}.cal-day.today{font-weight:800}.cal-empty{min-height:28px}svg{max-width:100%}.hidden{display:none!important}.drop{border:2px dashed #8fb0c9;border-radius:12px;padding:24px;text-align:center;background:#f6fbff}.drop.drag{background:#dceffc}footer{text-align:center;color:#687b8b;font-size:12px;padding:15px}
+@media print{header,.tabs,.actions,#upload,#editor,button{display:none!important}main{max-width:100%}.card{break-inside:avoid;box-shadow:none}}
+
+/* Premium Tech UI 2.0 */
+:root{color-scheme:dark;--panel:rgba(12,35,59,.86);--border:rgba(79,201,232,.23);--ink:#effaff;--muted:#a9c5d5;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#061426;color:var(--ink)}
+body{background:linear-gradient(180deg,rgba(5,16,34,.74),rgba(4,17,34,.92)),url('background.jpg') center top / cover fixed;min-height:100vh}
+header{background:linear-gradient(110deg,rgba(3,14,30,.97),rgba(5,49,71,.88));border-bottom:1px solid rgba(38,217,224,.22);padding:20px max(16px,calc((100vw - 1100px)/2));box-shadow:0 10px 40px #0005}
+.brand{display:flex;align-items:center;gap:14px}.brand img{width:62px;height:62px;border-radius:17px;object-fit:cover;box-shadow:0 0 25px #0ae4f84b}.brand h1{font-size:clamp(23px,5vw,32px);font-weight:850;letter-spacing:-.7px}.brand h1 span{color:#56e6e2}.brand p{font-size:12px;line-height:1.45;color:#a6c8d6}
+main{padding-top:18px;padding-bottom:50px}.tabs{gap:9px;padding-bottom:18px;scrollbar-width:thin;scrollbar-color:#31bdce transparent}.tabs button{border:1px solid #65d6e329;border-radius:999px;background:#0c2945;color:#d4edf7;padding:11px 16px;box-shadow:inset 0 1px #ffffff12}.tabs button.active{background:linear-gradient(110deg,#0879a8,#04b9bb);color:white;box-shadow:0 5px 22px #00d9e535}
+.card{background:var(--panel);border:1px solid var(--border);backdrop-filter:blur(14px);border-radius:20px;box-shadow:0 14px 35px #0003;padding:clamp(16px,3vw,24px);margin-bottom:16px}
+.metric{background:linear-gradient(145deg,#133a5b,#0c2944);border:1px solid #6be4ed2b;border-radius:17px;padding:17px;box-shadow:inset 0 1px #ffffff0a}.metric strong{color:#5ce8e1;font-size:clamp(22px,5vw,30px);letter-spacing:-.6px}.muted,.small,footer{color:var(--muted)}
+button,.button{background:linear-gradient(120deg,#087aab,#05b5b9);border-radius:12px;box-shadow:0 5px 16px #009dba22;color:#fff}button.secondary{background:#1b3c58;color:#e5f7fb}button.danger{background:#8c3049}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #58eae1;outline-offset:2px}
+input,select,textarea{background:#0b2944;border-color:#45708a;color:#f0fbff;min-height:42px}input[type=file]{min-height:unset}.pill{background:#163b57;color:#e8f7ff}table{color:#eaf7fc}th{background:#123b59;color:#8eece7}td{border-bottom-color:#3b5b702e}tr:hover td{background:#1c4560}details{border-bottom-color:#36566d}pre{background:#0a243b;color:#e0f6fc}
+.cal-month{background:rgba(8,29,49,.74);border-color:#2b5c77;border-radius:16px;padding:14px}.cal-days span{color:#a7c7d7}.cal-day{background:#173853;color:#d7f0f9;min-height:36px;border:1px solid #36627b4d;padding:7px 0}.cal-day.sick{background:#933b4b;color:#fff}.cal-day.vacation{background:#1267a0;color:#fff}.cal-day.rol{background:#9e721e;color:#fff}.cal-day.multiple{outline-color:#d6fbff}.cal-day:hover{filter:brightness(1.3)}.cal-empty{min-height:36px}.month-flag.sick{background:#7d3144;color:#fff}.month-flag.vacation{background:#175c8c;color:#fff}.month-flag.rol{background:#806019;color:#fff}
+.drop{background:#0c2e4a;border-color:#22c9d2}.drop.drag{background:#134a65}.ok{color:#65dfb2}.warn{color:#ffd27b}.bad{color:#ff8897}
+#dashboard>.card:first-child{background:linear-gradient(125deg,rgba(6,34,58,.92),rgba(11,70,83,.78));position:relative;overflow:hidden}#dashboard>.card:first-child:before{content:'';position:absolute;right:-60px;top:-75px;width:200px;height:200px;background:radial-gradient(circle,#26e8e431,transparent 70%);pointer-events:none}
+@media(max-width:600px){main{padding:12px}.brand img{width:52px;height:52px}.brand{gap:10px}.brand p{font-size:11px}.tabs{position:sticky;top:0;z-index:5;background:#061a2ce8;backdrop-filter:blur(14px);padding:10px 0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:12px}.metric strong{font-size:clamp(18px,5vw,25px)}.cal-grid{grid-template-columns:1fr}.cal-day{min-height:41px}}
+@media print{body{background:white;color:black}.card,.metric{background:white;color:black;box-shadow:none}.metric strong{color:black}table{color:black}}
+</style></head>
+<body><header><div class="brand"><img src="icon-192.png" alt="" width="64" height="64"><div><h1>BustaPaga <span>Control</span></h1><p>Archivio privato, confronti e verifiche dei cedolini · Versione 2.0</p></div></div></header>
+<main>
+<nav class="tabs" aria-label="Sezioni">
+<button data-tab="dashboard" class="active">Panoramica</button><button data-tab="illness">Malattia</button><button data-tab="vacation">Ferie e permessi</button><button data-tab="calendar">Calendario</button><button data-tab="archive">Archivio</button><button data-tab="checks">Controlli</button><button data-tab="import">Importa</button><button data-tab="settings">Dati e privacy</button>
+</nav>
+<section id="dashboard" class="panel">
+<div class="card"><h2>Riepilogo</h2><div class="fields"><div><label for="year">Anno</label><select id="year"></select></div></div><div class="grid" id="metrics"></div></div>
+<div class="card"><h2>Andamento dello stipendio netto</h2><div id="chart"></div></div>
+<div class="card"><h2>Confronto mensile</h2><div class="scroll"><table><thead><tr><th>Mese</th><th>Netto</th><th>Competenze</th><th>Trattenute</th><th>Ferie residue</th><th>Esito</th></tr></thead><tbody id="comparison"></tbody></table></div></div>
+</section>
+<section id="illness" class="panel hidden">
+<div class="card"><h2>Malattia: giorni, ore e importi</h2><p class="muted">I cedolini SKF riportano normalmente nel mese di paga le assenze del mese precedente. Il riepilogo è quindi organizzato per <strong>mese dell’assenza</strong>, non per mese di emissione del cedolino.</p><div id="illnessSummary" class="grid"></div></div>
+<div class="card"><h2>Dettaglio mese per mese</h2><div id="illnessList"></div></div>
+<div class="card"><h2>Come leggere le voci</h2>
+<p><strong>Carenza malattia:</strong> identifica i primi giorni di un episodio; la voce può indicare ore e intervalli di date, ma non basta da sola a stabilire il trattamento economico applicato.</p>
+<p><strong>Indennità INPS:</strong> importo riconosciuto per i giorni indicati nella voce del cedolino; il numero esposto può riferirsi a giornate indennizzate e non coincidere con le ore lavorative perse.</p>
+<p><strong>Ore perse per malattia:</strong> ore di assenza valorizzate nella colonna delle trattenute. <strong>Integrazione malattia:</strong> competenza aziendale che può compensare, in tutto o in parte, la retribuzione persa.</p>
+<p><strong>Retribuzione persa malattia penalizzata:</strong> voce da verificare separatamente: non considerarla automaticamente una seconda trattenuta, perché il suo trattamento dipende dalla colonna e dalle regole aziendali.</p>
+<p class="warn small">Le ore perse non si sommano alle ore di carenza o ai giorni INPS: descrivono aspetti diversi della stessa assenza. Le giornate equivalenti (ore ÷ 8) sono solo una stima, non un calendario certificato.</p></div></section>
+<section id="vacation" class="panel hidden">
+<div class="card"><h2>Ferie e permessi: utilizzo e residui</h2><p class="muted">Le righe «FERIE FRUITE» e «PAR FRUITI» indicano utilizzi riferiti al mese specificato nel cedolino, spesso quello precedente. Le date esatte delle singole giornate non sono sempre presenti.</p><div id="vacationSummary" class="grid"></div></div>
+<div class="card"><h2>Ferie mese per mese</h2><div id="vacationList"></div></div>
+<div class="card"><h2>Come leggere i saldi</h2><p><strong>Ferie fruite:</strong> giornate indicate nella riga del cedolino; non sono necessariamente giorni di calendario consecutivi.</p><p><strong>PAR/ROL fruiti:</strong> ore di permesso utilizzate, tenute separate dalle ferie.</p><p><strong>Residui:</strong> valori riportati nella sezione saldi della busta paga. Possono comprendere residui di anni precedenti e quote individuali o collettive. Un saldo invariato tra due cedolini non prova, da solo, che non siano state utilizzate ferie.</p></div></section>
+<section id="calendar" class="panel hidden"><div class="card"><h2>Calendario annuale delle assenze</h2><p class="muted">Seleziona un giorno per confermare o modificare una registrazione di malattia, ferie o PAR/ROL. I <strong>riquadri colorati sotto il nome del mese</strong> mostrano i totali rilevati dai cedolini. Le <strong>date esplicitamente indicate nei cedolini</strong> vengono colorate automaticamente e contrassegnate come «da cedolino». Le assenze senza data esatta restano indicate nei riepiloghi mensili, senza inventare giorni.</p><div class="actions"><span class="pill">🟥 Malattia</span><span class="pill">🟦 Ferie</span><span class="pill">🟨 PAR/ROL</span></div><div id="calendarGrid" class="cal-grid"></div></div><div class="card hidden" id="dayEditor"><h2 id="dayTitle">Giornata</h2><div class="fields"><div><label for="dayType">Tipo</label><select id="dayType"><option value="sick">Malattia</option><option value="vacation">Ferie</option><option value="rol">PAR/ROL</option></select></div><div><label for="dayHours">Ore (facoltative)</label><input id="dayHours" type="number" min="0" max="24" step="0.25" placeholder="es. 8"></div><div><label for="dayNotes">Note (facoltative)</label><input id="dayNotes" maxlength="250" placeholder="es. certificato, turno"></div></div><div class="actions"><button id="saveDay">Salva giornata</button><button id="deleteDay" class="danger">Rimuovi</button><button id="closeDay" class="secondary">Chiudi</button></div><p id="daySource" class="small muted"></p><p class="small muted">Per motivi di privacy, non inserire diagnosi o informazioni cliniche nelle note.</p></div><div class="card"><h2>Confronto con i cedolini</h2><div id="calendarReconciliation"></div></div></section>
+<section id="archive" class="panel hidden"><div class="card"><h2>Archivio cedolini</h2><div id="archiveList"></div></div>
+<div class="card hidden" id="editor"><h2>Controlla o correggi i valori estratti</h2><p class="muted small">Le correzioni vengono salvate solo nel tuo dispositivo. Controlla sempre il PDF originale.</p><div class="fields" id="editFields"></div><div class="actions"><button id="saveEdit">Salva correzioni</button><button class="secondary" id="cancelEdit">Annulla</button></div></div></section>
+<section id="checks" class="panel hidden"><div class="card"><h2>Controlli automatici</h2><p class="muted">Segnalazioni indicative: una variazione non è automaticamente un errore in busta paga.</p><div id="alerts"></div></div></section>
+<section id="import" class="panel hidden"><div class="card" id="upload"><h2>Carica cedolini PDF</h2><div class="drop" id="drop"><p>Trascina i PDF qui oppure selezionali dal telefono o computer.</p><input type="file" id="files" accept=".pdf,application/pdf" multiple></div><div class="actions"><button id="analyze">Analizza e archivia</button></div><p id="status" role="status" aria-live="polite"></p><p class="small muted">I PDF sono letti nel browser. Non vengono caricati su un server. Il lettore PDF richiede Internet al primo utilizzo; l'archivio rimane locale.</p></div></section>
+<section id="settings" class="panel hidden"><div class="card"><h2>Esportazione e sicurezza</h2><p>Il database locale conserva i valori estratti e il testo dei cedolini, non i PDF originali. Se cancelli i dati del browser puoi perdere l'archivio: esegui un backup JSON.</p><div class="actions"><button id="exportJson">Backup JSON</button><button id="exportCsv">Esporta CSV</button><button id="print">Stampa rapporto / PDF</button></div><h3>Ripristina archivio</h3><input type="file" id="restore" accept=".json,application/json"><div class="actions"><button id="restoreBtn" class="secondary">Importa backup</button><button id="clear" class="danger">Cancella archivio locale</button></div><p class="small muted">Il backup contiene dati retributivi personali: custodiscilo in un luogo protetto. L'app non offre sincronizzazione cloud né autenticazione.</p></div>
+<div class="card"><h2>Limiti delle verifiche</h2><p>La lettura è ottimizzata per il modello di cedolino SKF 2026. Per altri modelli alcuni campi potrebbero non essere riconosciuti: usa la modifica manuale. I PDF scansionati senza testo selezionabile richiedono OCR, non incluso.</p><p>Le verifiche riguardano coerenza aritmetica, cambiamenti e voci rilevate; non certificano la correttezza giuridica di CCNL, malattia, fiscalità, TFR o contributi.</p></div></section>
+</main><footer>BustaPaga Control · Elaborazione locale · Nessuna trasmissione dei cedolini</footer>
+<script type="module">
+const $=id=>document.getElementById(id);
+const MONTHS=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+const LABELS={net:'Netto pagato',gross:'Totale competenze',deductions:'Totale trattenute',base:'Retribuzione fissa',taxable:'Imponibile fiscale',tax:'IRPEF netta',inps:'Contributi INPS',holidayPrev:'Ferie anni precedenti (giorni)',holidayIndividual:'Ferie individuali (giorni)',rolPrev:'PAR/ROL anni precedenti (ore)',rolCollective:'PAR/ROL collettivi (ore)',rolIndividual:'PAR/ROL individuali (ore)',tfr:'Quota TFR maturata',tfrFund:'TFR al fondo',thirteenth:'Tredicesima lorda',thirteenthAdvance:'Recupero anticipo tredicesima',illnessHours:'Ore perse per malattia',illnessIntegration:'Integrazione malattia',illnessPenalty:'Malattia penalizzata'};
+const euro=n=>Number.isFinite(n)?n.toLocaleString('it-IT',{style:'currency',currency:'EUR'}):'—';
+const fmt=n=>Number.isFinite(n)?n.toLocaleString('it-IT',{maximumFractionDigits:2}):'—';
+const parseNum=s=>{if(s==null)return null;let t=String(s).trim().replace(/\s/g,'');if(!t||t==='—')return null;if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');let v=Number(t);return Number.isFinite(v)?v:null};
+const moneyRegex=/-?\d{1,3}(?:\.\d{3})*,\d{2}/g;
+const nums=s=>[...String(s||'').matchAll(moneyRegex)].map(m=>parseNum(m[0]));
+const clean=s=>String(s||'').replace(/\s+/g,' ').trim();
+const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let records=[],selected=null,days=[],selectedDate=null;
+const DB='bustapaga-control-v1',STORE='cedolini',DAYSTORE='giornate';
+function dbOpen(){return new Promise((resolve,reject)=>{let r=indexedDB.open(DB,2);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(STORE))r.result.createObjectStore(STORE,{keyPath:'id'});if(!r.result.objectStoreNames.contains(DAYSTORE))r.result.createObjectStore(DAYSTORE,{keyPath:'date'})};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+async function dbAction(mode,fn,store=STORE){let db=await dbOpen();return new Promise((resolve,reject)=>{let tx=db.transaction(store,mode),req=fn(tx.objectStore(store));req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);tx.oncomplete=()=>db.close()})}
+async function load(){records=await dbAction('readonly',s=>s.getAll());days=await dbAction('readonly',s=>s.getAll(),DAYSTORE);render()}
+const put=r=>dbAction('readwrite',s=>s.put(r)),del=id=>dbAction('readwrite',s=>s.delete(id)),clearDB=()=>dbAction('readwrite',s=>s.clear());
+function findAmount(lines,label,offset=1){let i=lines.findIndex(x=>label.test(x));if(i<0)return null;for(let j=i+offset;j<=Math.min(i+offset+3,lines.length-1);j++){let v=nums(lines[j]);if(v.length)return v[0]}return null}
+function sameLine(lines,re){let l=lines.find(x=>re.test(x));if(!l)return null;let v=nums(l);return v.length?v[v.length-1]:null}
+function nearNumber(lines,re){let i=lines.findIndex(x=>re.test(x));if(i<0)return null;for(let j=i;j<Math.min(lines.length,i+4);j++){let n=nums(lines[j]);if(n.length)return n[n.length-1]}return null}
+
+function extractAbsences(text,year,month){
+ const lines=text.split(/\n/).map(clean).filter(Boolean),entries=[];
+ const patterns=[
+  ['sickCarency',/\bCARENZA MALATTIA\b/i,'ore'],
+  ['sickInps',/\bIND\. INPS 4 -20 GG\b/i,'giorni'],
+  ['sickLost',/\bORE PERSE PER MALATTIA\b/i,'ore'],
+  ['sickIntegration',/\bINTEGR\.MALATTIA\b/i,'euro'],
+  ['sickPenalty',/\bRETRIB\. PERSA MALATTIA PENALIZZATA\b/i,'euro'],
+  ['vacation',/\bFERIE FRUITE\b/i,'giorni'],
+  ['rol',/\bPAR FRUITI\b/i,'ore']
+ ];
+ for(const line of lines){
+  const found=patterns.find(([_,rx])=>rx.test(line));if(!found)continue;
+  const [type,,unit]=found;
+  const dateRange=line.match(/\b(\d{1,2}(?:-\d{1,2})?\/\d{2}\/20\d{2})\b/);
+  const monthMatch=line.match(/\b(0?[1-9]|1[0-2])\/(20\d{2})\b/);
+  const refMonth=monthMatch?+monthMatch[1]:month,refYear=monthMatch?+monthMatch[2]:year;
+  // Read only the portion following the reference date. Avoid treating the year as a quantity.
+  const tail=monthMatch?line.slice(monthMatch.index+monthMatch[0].length):line;
+  const n=nums(tail),value=(type==='sickIntegration'||type==='sickPenalty')?(n.length?n[n.length-1]:null):(n.length?n[0]:null);
+  if(value===null)continue;
+  const amounts=n.length>=3?n[n.length-1]:((type==='sickIntegration'||type==='sickPenalty')?value:null);
+  entries.push({type,unit,value,refMonth,refYear,range:dateRange?dateRange[1]:null,amount:amounts,sourceLine:line});
+ }
+ return entries;
+}
+function absenceEntries(r){return Array.isArray(r.absences)?r.absences:extractAbsences(r.text||'',r.year,r.month)}
+function groupByReference(rs,types){
+ const map=new Map();
+ for(const r of rs)for(const e of absenceEntries(r)){
+  if(!types.includes(e.type))continue;
+  const key=e.refYear+'-'+String(e.refMonth).padStart(2,'0');
+  if(!map.has(key))map.set(key,{key,year:e.refYear,month:e.refMonth,items:[]});
+  map.get(key).items.push({...e,payPeriod:r.period});
+ }
+ return [...map.values()].sort((a,b)=>a.key.localeCompare(b.key));
+}
+function detailRows(items){return '<div class="scroll"><table><thead><tr><th>Voce</th><th>Quantità</th><th>Date indicate</th><th>Cedolino</th></tr></thead><tbody>'+items.map(e=>'<tr><td>'+safe(({sickCarency:'Carenza malattia',sickInps:'Indennità INPS',sickLost:'Ore perse per malattia',sickIntegration:'Integrazione malattia',sickPenalty:'Retribuzione persa penalizzata',vacation:'Ferie fruite',rol:'PAR/ROL fruiti'})[e.type]||e.type)+'</td><td>'+fmt(e.value)+' '+safe(e.unit)+'</td><td>'+safe(e.range||'Non specificate')+'</td><td>'+safe(e.payPeriod)+'</td></tr>').join('')+'</tbody></table></div>'}
+function renderAbsences(){
+ const y=+$('year').value;
+ const illness=groupByReference(records,['sickCarency','sickInps','sickLost','sickIntegration','sickPenalty']).filter(g=>g.year===y);
+ const vacation=groupByReference(records,['vacation','rol']).filter(g=>g.year===y);
+ const total=(groups,type)=>groups.flatMap(g=>g.items).filter(e=>e.type===type).reduce((a,e)=>a+e.value,0);
+ const sickHours=total(illness,'sickLost'),vacDays=total(vacation,'vacation'),rolHours=total(vacation,'rol');
+ $('illnessSummary').innerHTML=[['Ore perse per malattia',fmt(sickHours)+' ore'],['Giornate equivalenti (8 ore)',fmt(sickHours/8)+' giornate'],['Mesi con voci di malattia',illness.length]].map(([k,v])=>'<div class="metric">'+safe(k)+'<strong>'+safe(v)+'</strong></div>').join('');
+ $('vacationSummary').innerHTML=[['Ferie utilizzate rilevate',fmt(vacDays)+' giorni'],['PAR/ROL utilizzati rilevati',fmt(rolHours)+' ore'],['Mesi con utilizzi',vacation.length]].map(([k,v])=>'<div class="metric">'+safe(k)+'<strong>'+safe(v)+'</strong></div>').join('');
+ const show=(groups,target,kind)=>{
+  $(target).innerHTML=groups.length?groups.map(g=>{
+   const hours=g.items.filter(e=>e.type==='sickLost').reduce((s,e)=>s+e.value,0);
+   const v=g.items.filter(e=>e.type==='vacation').reduce((s,e)=>s+e.value,0);
+   const rol=g.items.filter(e=>e.type==='rol').reduce((s,e)=>s+e.value,0);
+   const summary=kind==='sick'?(hours?' · '+fmt(hours)+' ore perse (≈ '+fmt(hours/8)+' giornate da 8 ore)':' · voci di malattia presenti'):' · '+fmt(v)+' giorni ferie · '+fmt(rol)+' ore PAR/ROL';
+   return '<details open><summary>'+safe(MONTHS[g.month-1]+' '+g.year+summary)+'</summary>'+detailRows(g.items)+'</details>'
+  }).join(''):'<p class="muted">Nessuna voce rilevata nei cedolini caricati per questo anno. Non equivale necessariamente a zero assenze.</p>'
+ };
+ show(illness,'illnessList','sick');show(vacation,'vacationList','vac');
+}
+function parsePayslip(text,filename){
+const lines=text.split(/\n/).map(clean).filter(Boolean);
+let period=lines.find(l=>MONTHS.some(m=>new RegExp('^'+m+' 20\\d\\d$','i').test(l)))||'';
+if(!period){let m=text.match(/\b(Gennaio|Febbraio|Marzo|Aprile|Maggio|Giugno|Luglio|Agosto|Settembre|Ottobre|Novembre|Dicembre)\s+20\d{2}\b/i);period=m?.[0]||''}
+if(!period){let m=filename.match(/2026[_-](\d{1,2})/);if(m)period=MONTHS[+m[1]-1]+' 2026'}
+let p=period.match(/(Gennaio|Febbraio|Marzo|Aprile|Maggio|Giugno|Luglio|Agosto|Settembre|Ottobre|Novembre|Dicembre)\s+(20\d{2})/i),month=p?MONTHS.findIndex(m=>m.toLowerCase()===p[1].toLowerCase())+1:null,year=p?+p[2]:null;
+const fields={};for(let k of Object.keys(LABELS))fields[k]=null;
+function lastMatchValue(re,min=1,max=5,required=1,which=-1){let found=null;for(let i=0;i<lines.length;i++){if(!re.test(lines[i]))continue;for(let j=i+min;j<=Math.min(i+max,lines.length-1);j++){let v=nums(lines[j]);if(v.length>=required){found=which<0?v[v.length+which]:v[which];break}}}return found}
+function lastLineValue(re){let found=null;for(let l of lines){if(re.test(l)){let v=nums(l);if(v.length)found=v[v.length-1]}}return found}
+fields.base=lastMatchValue(/Totale Elementi Fissi/i,1,4,1,-1);
+fields.inps=lastMatchValue(/Contributi INPS/i,1,5,1,-1);
+fields.tax=lastMatchValue(/Imposta netta/i,1,5,1,-1);
+fields.taxable=lastMatchValue(/Imponibile Fiscale/i,1,5,1,0);
+fields.tfr=lastMatchValue(/Quota matur\.TFR/i,1,5,3,-2);
+fields.tfrFund=lastMatchValue(/Quota TFR dest\. F\.P\./i,1,5,3,-1);
+fields.thirteenth=lastLineValue(/\bTREDICESIMA MENSILITA'/i);
+fields.thirteenthAdvance=lastLineValue(/RECUPERO ACCONTO 13MA/i);
+fields.illnessHours=(()=>{let found=null;for(let l of lines){if(!/ORE PERSE PER MALATTIA/i.test(l))continue;let m=l.match(/(?:\d{2}\/\d{4})\s+(\d{1,3},\d{2})/);if(m)found=parseNum(m[1])}return found})();
+fields.illnessIntegration=lastLineValue(/INTEGR\.MALATTIA/i);
+fields.illnessPenalty=lastLineValue(/RETRIB\. PERSA MALATTIA PENALIZZATA/i);
+// Some payslips repeat an empty summary on page one; use the last populated summary.
+for(let i=0;i<lines.length;i++){if(!/Totale Trattenute\s+Totale Competenze/i.test(lines[i]))continue;for(let j=i+1;j<=Math.min(i+5,lines.length-1);j++){let v=nums(lines[j]);if(v.length>=2){fields.deductions=v[v.length-2];fields.gross=v[v.length-1];break}}}
+for(let i=0;i<lines.length;i++){if(!/Data valuta\s+Netto a pagare/i.test(lines[i]))continue;for(let j=i+1;j<=Math.min(i+5,lines.length-1);j++){let l=lines[j],v=nums(l);if(/ACCREDITO|BONIFICO|ASSEGNO/i.test(l)&&v.length){fields.net=v[v.length-1];break}}}
+function leaveValues(re,count){let found=null;for(let i=0;i<lines.length;i++){if(!re.test(lines[i]))continue;for(let j=i+1;j<=Math.min(i+5,lines.length-1);j++){if(/Spettanza (Ferie|Rol\/Par)|Par Turnista/i.test(lines[j]))break;let v=nums(lines[j]);if(v.length>=count){found=v;break}}}return found}
+let hv=leaveValues(/Spettanza Ferie/i,3);if(hv){fields.holidayPrev=hv.length>=5?hv[2]:hv.length===4?(hv[1]>=10?hv[2]:hv[1]):hv[1];fields.holidayIndividual=hv[hv.length-1]}
+let rv=leaveValues(/Spettanza Rol\/Par/i,4);if(rv){fields.rolPrev=rv[rv.length-3];fields.rolCollective=rv[rv.length-2];fields.rolIndividual=rv[rv.length-1]}
+let id=year&&month?year+'-'+String(month).padStart(2,'0'):'file-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
+return {absences:extractAbsences(text,year,month),id,period:period||'Periodo da verificare',year,month,filename,fields,text,updatedAt:new Date().toISOString(),manual:false}
+}
+function evaluate(r){let f=r.fields,a=[];if([f.gross,f.deductions,f.net].every(Number.isFinite)){let d=Math.round((f.gross-f.deductions-f.net)*100)/100;if(Math.abs(d)>.02)a.push({level:'bad',msg:'Totali non quadrati: differenza '+euro(d)+'. Verifica i valori estratti.'});else a.push({level:'ok',msg:'Totali competenze − trattenute = netto: coerenti.'})}else a.push({level:'warn',msg:'Totali incompleti: controlla manualmente netto, competenze e trattenute.'});
+if(f.illnessHours!=null||f.illnessPenalty!=null)a.push({level:'warn',msg:'Voci di malattia presenti: verifica ore, integrazioni e penalizzazioni sul cedolino.'});
+if(f.thirteenthAdvance!=null)a.push({level:'warn',msg:'Recupero anticipo tredicesima: confronta con l’anticipo effettivamente ricevuto.'});
+return a}
+function yearRecords(){let y=+$('year').value;return records.filter(r=>r.year===y).sort((a,b)=>(a.month||0)-(b.month||0))}
+function render(){let years=[...new Set(records.map(r=>r.year).filter(Boolean))].sort((a,b)=>b-a);if(!years.length)years=[2026];let prev=$('year').value;$('year').replaceChildren();for(let y of years){let o=document.createElement('option');o.value=y;o.textContent=y;$('year').append(o)}$('year').value=years.includes(+prev)?prev:years[0];renderData()}
+function renderData(){let rs=yearRecords(),valid=rs.filter(r=>Number.isFinite(r.fields.net)),sum=valid.reduce((s,r)=>s+r.fields.net,0),avg=valid.length?sum/valid.length:null;
+let last=rs.at(-1),holiday=last&&Number.isFinite(last.fields.holidayPrev)&&Number.isFinite(last.fields.holidayIndividual)?last.fields.holidayPrev+last.fields.holidayIndividual:null;
+let metrics=[['Cedolini',rs.length],['Totale netti',valid.length?euro(sum):'—'],['Media netta',euro(avg)],['Ferie residue ultimo cedolino',holiday==null?'—':fmt(holiday)+' giorni']];
+$('metrics').innerHTML=metrics.map(([k,v])=>'<div class="metric">'+safe(k)+'<strong>'+safe(v)+'</strong></div>').join('');
+$('comparison').innerHTML=rs.length?rs.map(r=>{let f=r.fields,hol=Number.isFinite(f.holidayPrev)&&Number.isFinite(f.holidayIndividual)?fmt(f.holidayPrev+f.holidayIndividual):'—',issues=evaluate(r),state=issues.some(a=>a.level==='bad')?'Da verificare':issues.some(a=>a.level==='warn')?'Controllare':'Coerente';return '<tr><td>'+safe(r.period)+'</td><td>'+euro(f.net)+'</td><td>'+euro(f.gross)+'</td><td>'+euro(f.deductions)+'</td><td>'+hol+'</td><td>'+state+'</td></tr>'}).join(''):'<tr><td colspan="6">Nessun cedolino per l’anno selezionato.</td></tr>';
+renderChart(rs);renderAbsences();renderCalendar();
+$('archiveList').innerHTML=records.length?records.slice().sort((a,b)=>b.id.localeCompare(a.id)).map(r=>'<details><summary>'+safe(r.period)+' · '+safe(r.filename)+' · '+euro(r.fields.net)+'</summary><div class="actions"><button data-edit="'+safe(r.id)+'">Correggi valori</button><button class="secondary" data-delete="'+safe(r.id)+'">Elimina</button></div><div class="scroll"><table><tbody>'+Object.entries(LABELS).map(([k,v])=>'<tr><td>'+safe(v)+'</td><td>'+fmt(r.fields[k])+'</td></tr>').join('')+'</tbody></table></div><details><summary>Testo estratto dal PDF</summary><pre>'+safe(r.text||'Nessun testo salvato')+'</pre></details></details>').join(''):'<p class="muted">Archivio vuoto. Vai su Importa per caricare i PDF.</p>';
+let alertRows=[];for(let r of rs){for(let a of evaluate(r))if(a.level!=='ok')alertRows.push('<p class="'+a.level+'"><strong>'+safe(r.period)+':</strong> '+safe(a.msg)+'</p>')}
+for(let i=1;i<rs.length;i++){let p=rs[i-1],r=rs[i],a=p.fields.net,b=r.fields.net;if(Number.isFinite(a)&&Number.isFinite(b)&&a>0&&Math.abs((b-a)/a)>.25)alertRows.push('<p class="warn"><strong>'+safe(r.period)+':</strong> netto variato del '+fmt((b-a)/a*100)+'% rispetto a '+safe(p.period)+'. Verifica premi, assenze o conguagli.</p>')}
+$('alerts').innerHTML=alertRows.length?alertRows.join(''):'<p class="ok">Nessuna segnalazione per i dati disponibili.</p>'}
+
+// Only explicit day/month/year dates from source lines may color individual cells.
+// A monthly total (e.g. 15 days of ferie) is NOT a date range.
+function datedEvents(){
+ const events=new Map();
+ for(const r of records){
+  for(const e of absenceEntries(r)){
+   if(!['sickCarency','vacation','rol'].includes(e.type)||!e.range)continue;
+   const match=e.range.match(/^(\d{1,2})(?:-(\d{1,2}))?\/(\d{2})\/(20\d{2})$/);
+   if(!match)continue;
+   const start=+match[1],end=+(match[2]||match[1]),m=+match[3],y=+match[4];
+   if(end<start||end-start>31)continue;
+   for(let d=start;d<=end;d++){
+    const dt=new Date(y,m-1,d);if(dt.getFullYear()!==y||dt.getMonth()!==m-1||dt.getDate()!==d)continue;
+    const date=y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const type=e.type==='sickCarency'?'sick':e.type;
+    if(!events.has(date))events.set(date,{date,type,source:'cedolino',sourceLine:e.sourceLine,payPeriod:r.period});
+   }
+  }
+ }
+ return events;
+}
+
+function renderCalendar(){
+ const year=+$('year').value, entries=days.filter(d=>d.date.startsWith(year+'-'));
+ const auto=datedEvents(),byDate=new Map([...auto,...entries.map(d=>[d.date,d])]);
+ const sourceGroups=groupByReference(records,['sickLost','vacation','rol']).filter(g=>g.year===year);
+ let months='';
+ for(let m=1;m<=12;m++){
+  const first=(new Date(year,m-1,1).getDay()+6)%7,limit=new Date(year,m,0).getDate();
+  let cells=['L','M','M','G','V','S','D'].map(w=>'<span>'+w+'</span>').join('');
+  for(let i=0;i<first;i++)cells+='<div class="cal-empty"></div>';
+  for(let d=1;d<=limit;d++){
+   const date=year+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'),e=byDate.get(date);
+   cells+='<button class="cal-day '+(e?safe(e.type):'')+'" data-day="'+date+'" title="'+(e?safe((e.source==='cedolino'?'Da cedolino: ':'Confermato: ')+(e.notes||e.sourceLine||e.type)):'Nessuna registrazione')+'">'+d+'</button>';
+  }
+  const source=sourceGroups.find(g=>g.month===m);
+  const total=t=>source?source.items.filter(e=>e.type===t).reduce((a,e)=>a+e.value,0):0;
+  const flags=[['sick','sickLost','Malattia','ore'],['vacation','vacation','Ferie','gg'],['rol','rol','PAR/ROL','ore']].filter(([css,type])=>total(type)>0).map(([css,type,label,unit])=>'<span class="month-flag '+css+'">'+label+': '+fmt(total(type))+' '+unit+'</span>').join('');
+  months+='<div class="cal-month"><h3>'+MONTHS[m-1]+'</h3>'+(flags?'<div class="month-flags" aria-label="Totali rilevati dai cedolini">'+flags+'</div>':'')+'<div class="cal-days">'+cells+'</div></div>';
+ }
+ $('calendarGrid').innerHTML=months;
+ const rows=[];
+ for(let m=1;m<=12;m++){
+  const registered=entries.filter(d=>+d.date.slice(5,7)===m),sick=registered.filter(d=>d.type==='sick'),vac=registered.filter(d=>d.type==='vacation'),rol=registered.filter(d=>d.type==='rol');
+  const sickHours=sick.reduce((a,d)=>a+(Number.isFinite(d.hours)?d.hours:8),0),vacDays=vac.reduce((a,d)=>a+(Number.isFinite(d.hours)?d.hours/8:1),0),rolHours=rol.reduce((a,d)=>a+(Number.isFinite(d.hours)?d.hours:8),0);
+  const source=groupByReference(records,['sickLost','vacation','rol']).find(g=>g.year===year&&g.month===m);
+  const sums=t=>source?source.items.filter(e=>e.type===t).reduce((a,e)=>a+e.value,0):null;
+  if(registered.length||source)rows.push('<tr><td>'+MONTHS[m-1]+'</td><td>'+fmt(sickHours)+' h / '+fmt(sums('sickLost'))+' h</td><td>'+fmt(vacDays)+' gg / '+fmt(sums('vacation'))+' gg</td><td>'+fmt(rolHours)+' h / '+fmt(sums('rol'))+' h</td></tr>');
+ }
+ $('calendarReconciliation').innerHTML='<p class="muted small">Per ogni colonna: <strong>giornate registrate / quantità letta dai cedolini</strong>. Le ore non specificate nelle giornate inserite sono stimate a 8; le differenze non dimostrano errori.</p>'+(rows.length?'<div class="scroll"><table><thead><tr><th>Mese</th><th>Malattia</th><th>Ferie</th><th>PAR/ROL</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div>':'<p class="muted">Nessun dato disponibile.</p>');
+}
+$('calendarGrid').onclick=e=>{let b=e.target.closest('button[data-day]');if(!b)return;selectedDate=b.dataset.day;let d=days.find(x=>x.date===selectedDate)||datedEvents().get(selectedDate);$('daySource').textContent=d?.source==='cedolino'?'Data rilevata dal cedolino '+(d.payPeriod||'')+': '+(d.sourceLine||''):'Data inserita o confermata manualmente.';$('dayTitle').textContent='Giornata '+selectedDate.split('-').reverse().join('/');$('dayType').value=d?.type||'sick';$('dayHours').value=d?.hours??'';$('dayNotes').value=d?.notes||'';$('dayEditor').classList.remove('hidden');$('dayEditor').scrollIntoView({behavior:'smooth'})};
+$('saveDay').onclick=async()=>{if(!selectedDate)return;let h=$('dayHours').value.trim(),hours=h===''?null:Number(h);if(hours!==null&&(!Number.isFinite(hours)||hours<0||hours>24))return alert('Inserisci un numero di ore compreso tra 0 e 24.');let d={date:selectedDate,type:$('dayType').value,hours,notes:$('dayNotes').value.trim(),source:'manual',updatedAt:new Date().toISOString()};await dbAction('readwrite',s=>s.put(d),DAYSTORE);$('dayEditor').classList.add('hidden');await load()};
+$('deleteDay').onclick=async()=>{if(!selectedDate)return;if(!days.some(x=>x.date===selectedDate))return alert('Questa data proviene dal cedolino. Puoi confermarla o correggerla, ma per eliminarla dalla fonte occorre correggere il documento importato.');if(confirm('Rimuovere la registrazione di '+selectedDate+'?')){await dbAction('readwrite',s=>s.delete(selectedDate),DAYSTORE);$('dayEditor').classList.add('hidden');await load()}};
+$('closeDay').onclick=()=>{$('dayEditor').classList.add('hidden')};
+function renderChart(rs){let valid=rs.filter(r=>Number.isFinite(r.fields.net));if(!valid.length){$('chart').innerHTML='<p class="muted">Carica cedolini per visualizzare il grafico.</p>';return}let max=Math.max(...valid.map(r=>r.fields.net),1),w=760,h=250,pad=40,bw=Math.min(43,600/valid.length),step=670/valid.length;let bars=valid.map((r,i)=>{let x=60+i*step,y=205-r.fields.net/max*165;return '<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+(205-y)+'" rx="4" fill="#2876b5"><title>'+safe(r.period)+' '+euro(r.fields.net)+'</title></rect><text x="'+(x+bw/2)+'" y="225" text-anchor="middle" font-size="12">'+safe(MONTHS[(r.month||1)-1].slice(0,3))+'</text>'}).join('');$('chart').innerHTML='<svg role="img" aria-label="Grafico stipendi netti" viewBox="0 0 '+w+' '+h+'"><line x1="45" y1="205" x2="745" y2="205" stroke="#9eafbc"/>'+bars+'</svg>'}
+async function pdfText(file){const pdfjs=await import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';let pdf=await pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise,out=[];for(let p=1;p<=pdf.numPages;p++){let page=await pdf.getPage(p),items=(await page.getTextContent()).items,lines=new Map();for(let it of items){if(!it.str?.trim())continue;let y=Math.round(it.transform[5]/2)*2;if(!lines.has(y))lines.set(y,[]);lines.get(y).push(it)}out.push([...lines.entries()].sort((a,b)=>b[0]-a[0]).map(([_,arr])=>arr.sort((a,b)=>a.transform[4]-b.transform[4]).map(x=>x.str).join(' ')).join('\n'))}return out.join('\n')}
+$('analyze').onclick=async()=>{let files=[...$('files').files];if(!files.length){$('status').textContent='Seleziona almeno un PDF.';return}let ok=0,errors=[];$('analyze').disabled=true;for(let f of files){try{$('status').textContent='Analisi '+(ok+errors.length+1)+'/'+files.length+': '+f.name;let text=await pdfText(f);if(text.trim().length<80)throw Error('PDF senza testo selezionabile (OCR necessario)');let r=parsePayslip(text,f.name);await put(r);ok++}catch(e){errors.push(f.name+': '+e.message)}}$('analyze').disabled=false;await load();$('status').textContent='Importati '+ok+' PDF.'+(errors.length?'\nProblemi:\n'+errors.join('\n'):'')};
+$('archiveList').onclick=async e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.edit)openEditor(b.dataset.edit);if(b.dataset.delete&&confirm('Eliminare questo cedolino dall’archivio locale?')){await del(b.dataset.delete);await load()}};
+function openEditor(id){selected=records.find(r=>r.id===id);if(!selected)return;$('editor').classList.remove('hidden');$('editFields').innerHTML=Object.entries(LABELS).map(([k,v])=>'<div><label for="field-'+k+'">'+safe(v)+'</label><input id="field-'+k+'" inputmode="decimal" value="'+(selected.fields[k]==null?'':String(selected.fields[k]).replace('.',','))+'"></div>').join('');$('editor').scrollIntoView({behavior:'smooth'})}
+$('saveEdit').onclick=async()=>{if(!selected)return;for(let k of Object.keys(LABELS))selected.fields[k]=parseNum($('field-'+k).value);selected.manual=true;selected.updatedAt=new Date().toISOString();await put(selected);selected=null;$('editor').classList.add('hidden');await load()};
+$('cancelEdit').onclick=()=>{$('editor').classList.add('hidden');selected=null};
+function download(name,data,type){let url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+$('exportJson').onclick=()=>download('bustapaga-control-backup.json',JSON.stringify({app:'BustaPaga Control',version:2,records,days},null,2),'application/json');
+$('exportCsv').onclick=()=>{let headers=['Periodo','File',...Object.values(LABELS)],rows=records.map(r=>[r.period,r.filename,...Object.keys(LABELS).map(k=>r.fields[k])]);let csv=[headers,...rows].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');download('bustapaga-control.csv','\ufeff'+csv,'text/csv;charset=utf-8')};
+$('restoreBtn').onclick=async()=>{let f=$('restore').files[0];if(!f)return alert('Seleziona un backup JSON.');try{let data=JSON.parse(await f.text());if(data.app!=='BustaPaga Control'||!Array.isArray(data.records))throw Error('Formato non riconosciuto');if(!confirm('Importare '+data.records.length+' cedolini? I mesi già presenti verranno sostituiti.'))return;for(let r of data.records){if(!r.id||!r.fields||typeof r.fields!=='object')continue;await put(r)}if(Array.isArray(data.days))for(let d of data.days){if(/^\d{4}-\d{2}-\d{2}$/.test(d.date)&&['sick','vacation','rol'].includes(d.type))await dbAction('readwrite',s=>s.put(d),DAYSTORE)}await load();alert('Ripristino completato')}catch(e){alert('Backup non valido: '+e.message)}};
+$('clear').onclick=async()=>{if(confirm('Cancellare DEFINITIVAMENTE tutti i cedolini archiviati in questo browser?')){await clearDB();await dbAction('readwrite',s=>s.clear(),DAYSTORE);await load()}};
+$('print').onclick=()=>{document.querySelector('[data-tab="dashboard"]').click();setTimeout(()=>window.print(),100)};
+$('year').onchange=renderData;
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab))});
+const drop=$('drop');drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag')};drop.ondragleave=()=>drop.classList.remove('drag');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');$('files').files=e.dataTransfer.files};
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+load().catch(e=>{$('status').textContent='Archivio locale non disponibile: '+e.message});
+</script></body></html>
