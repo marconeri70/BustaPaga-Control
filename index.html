@@ -258,9 +258,9 @@ function openEditor(id){selected=records.find(r=>r.id===id);if(!selected)return;
 $('saveEdit').onclick=async()=>{if(!selected)return;for(let k of Object.keys(LABELS))selected.fields[k]=parseNum($('field-'+k).value);selected.manual=true;selected.updatedAt=new Date().toISOString();await put(selected);selected=null;$('editor').classList.add('hidden');await load()};
 $('cancelEdit').onclick=()=>{$('editor').classList.add('hidden');selected=null};
 function download(name,data,type){let url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
-$('exportJson').onclick=()=>download('bustapaga-control-backup.json',JSON.stringify({app:'BustaPaga Control',version:2,records,days},null,2),'application/json');
+$('exportJson').onclick=()=>download('bustapaga-control-backup.json',JSON.stringify({app:'BustaPaga Control',version:3,records,days},null,2),'application/json');
 $('exportCsv').onclick=()=>{let headers=['Periodo','File',...Object.values(LABELS)],rows=records.map(r=>[r.period,r.filename,...Object.keys(LABELS).map(k=>r.fields[k])]);let csv=[headers,...rows].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');download('bustapaga-control.csv','\ufeff'+csv,'text/csv;charset=utf-8')};
-$('restoreBtn').onclick=async()=>{let f=$('restore').files[0];if(!f)return alert('Seleziona un backup JSON.');try{let data=JSON.parse(await f.text());if(data.app!=='BustaPaga Control'||!Array.isArray(data.records))throw Error('Formato non riconosciuto');if(!confirm('Importare '+data.records.length+' cedolini? I mesi già presenti verranno sostituiti.'))return;for(let r of data.records){if(!r.id||!r.fields||typeof r.fields!=='object')continue;await put(r)}if(Array.isArray(data.days))for(let d of data.days){if(/^\d{4}-\d{2}-\d{2}$/.test(d.date)&&['sick','vacation','rol'].includes(d.type))await dbAction('readwrite',s=>s.put(d),DAYSTORE)}await load();alert('Ripristino completato')}catch(e){alert('Backup non valido: '+e.message)}};
+$('restoreBtn').onclick=async()=>{let f=$('restore').files[0];if(!f)return alert('Seleziona un backup JSON.');try{let data=await decodeBackup(f);if(data.app!=='BustaPaga Control'||!Array.isArray(data.records))throw Error('Formato non riconosciuto');if(!confirm('Importare '+data.records.length+' cedolini? I mesi già presenti verranno sostituiti.'))return;for(let r of data.records){if(!r.id||!r.fields||typeof r.fields!=='object')continue;await put(r)}if(Array.isArray(data.days))for(let d of data.days){if(/^\d{4}-\d{2}-\d{2}$/.test(d.date)&&['sick','vacation','rol'].includes(d.type))await dbAction('readwrite',s=>s.put(d),DAYSTORE)}await load();alert('Ripristino completato')}catch(e){alert('Backup non valido: '+e.message)}};
 $('clear').onclick=async()=>{if(confirm('Cancellare DEFINITIVAMENTE tutti i cedolini archiviati in questo browser?')){await clearDB();await dbAction('readwrite',s=>s.clear(),DAYSTORE);await load()}};
 $('print').onclick=()=>{document.querySelector('[data-tab="dashboard"]').click();setTimeout(()=>window.print(),100)};
 $('year').onchange=renderData;
@@ -283,11 +283,19 @@ $('askAssistant').onclick=()=>{$('assistantAnswer').textContent=assistantReply($
 document.querySelectorAll('[data-question]').forEach(b=>b.onclick=()=>{$('assistantQuestion').value=b.dataset.question;$('assistantAnswer').textContent=assistantReply(b.dataset.question)});
 $('quickImport').onclick=()=>openTab('import');
 
+
+const enc=new TextEncoder(),dec=new TextDecoder();
+function b64(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.slice(i,i+8192));return btoa(s)}
+function unb64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function deriveKey(password,salt){const base=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+$('encryptedBackup').onclick=async()=>{try{if(!crypto.subtle)throw Error('Apri l’app con HTTPS');let password=prompt('Scegli una password per cifrare il backup (almeno 12 caratteri).');if(password===null)return;if(password.length<12)throw Error('La password deve avere almeno 12 caratteri');let confirmPassword=prompt('Ripeti la password');if(password!==confirmPassword)throw Error('Le password non coincidono');const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await deriveKey(password,salt),payload=enc.encode(JSON.stringify({app:'BustaPaga Control',version:3,records,days})),cipher=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,payload));download('bustapaga-control-backup-cifrato.bpc',JSON.stringify({format:'BPC-ENC-1',salt:b64(salt),iv:b64(iv),ciphertext:b64(cipher)}),'application/octet-stream');password='';confirmPassword=''}catch(e){alert('Backup non creato: '+e.message)}};
+async function decodeBackup(file){const obj=JSON.parse(await file.text());if(obj.format!=='BPC-ENC-1')return obj;const password=prompt('Password del backup cifrato');if(password===null)throw Error('Operazione annullata');const key=await deriveKey(password,unb64(obj.salt));const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(obj.iv)},key,unb64(obj.ciphertext));return JSON.parse(dec.decode(plain))}
+
 function openTab(name){const b=document.querySelector('[data-tab="'+name+'"]');if(b){b.click();window.scrollTo({top:0,behavior:'smooth'})}}
 $('welcomeImport').onclick=()=>openTab('import');
 $('welcomeRestore').onclick=()=>{openTab('settings');$('restore').scrollIntoView({behavior:'smooth',block:'center'})};
 $('missingImport').onclick=()=>openTab('import');
 const drop=$('drop');drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag')};drop.ondragleave=()=>drop.classList.remove('drag');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');$('files').files=e.dataTransfer.files};
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js?v=2.2',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js?v=3.0',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});
 load().catch(e=>{$('status').textContent='Archivio locale non disponibile: '+e.message});
 </script></body></html>
