@@ -1,6 +1,14 @@
-# BustaPaga Control 3.0
+# BustaPaga Control 3.1
 
 Web app PWA per analizzare cedolini paga in locale, con dashboard mobile, confronto dei netti, malattia, ferie, PAR/ROL, calendario e verifiche aritmetiche.
+
+## Centro Controlli 3.1
+- Controlli motivati per quadratura, retribuzione, malattia, ferie e PAR/ROL, imposte e contributi, tredicesima e TFR quando sono disponibili le relative voci.
+- Filtri per cedolino, area, esito e stato personale della verifica.
+- Schede espandibili con valori rilevati, metodo di confronto e righe originali del cedolino.
+- Stati «Da verificare», «In verifica» e «Verificato», salvati localmente e inclusi nei backup JSON o cifrati.
+- Esportazione CSV dei controlli filtrati.
+- Le segnalazioni sono indicative e non equivalgono a una certificazione contrattuale, fiscale o previdenziale.
 
 ## Funzioni
 - Importazione di PDF testuali e archiviazione locale nel browser (IndexedDB).
@@ -24,4 +32,4 @@ Aprire in Chrome su Android, menu ⋮, **Installa app** / **Aggiungi alla scherm
 I PDF scansiti senza testo selezionabile non sono supportati (OCR non incluso). La lettura delle voci può richiedere verifica e correzione manuale. I controlli non certificano la correttezza giuridica, fiscale o previdenziale. L'assistente è un motore di risposte locali, non un modello AI generativo.
 
 ## Collaudo
-Sintassi JavaScript verificata, controlli dei riferimenti HTML effettuati. Resta necessario un collaudo funzionale sul browser Android e con i PDF reali dopo ogni aggiornamento.
+Sintassi JavaScript verificata, controlli dei riferimenti HTML effettuati e test sintetico del motore di controllo eseguito. Resta necessario un collaudo funzionale sul browser Android e con i PDF reali dopo ogni aggiornamento.
