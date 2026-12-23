@@ -292,6 +292,85 @@ async function deriveKey(password,salt){const base=await crypto.subtle.importKey
 $('encryptedBackup').onclick=async()=>{try{if(!crypto.subtle)throw Error('Apri l’app con HTTPS');let password=prompt('Scegli una password per cifrare il backup (almeno 12 caratteri).');if(password===null)return;if(password.length<12)throw Error('La password deve avere almeno 12 caratteri');let confirmPassword=prompt('Ripeti la password');if(password!==confirmPassword)throw Error('Le password non coincidono');const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await deriveKey(password,salt),payload=enc.encode(JSON.stringify({app:'BustaPaga Control',version:3,records,days})),cipher=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,payload));download('bustapaga-control-backup-cifrato.bpc',JSON.stringify({format:'BPC-ENC-1',salt:b64(salt),iv:b64(iv),ciphertext:b64(cipher)}),'application/octet-stream');password='';confirmPassword=''}catch(e){alert('Backup non creato: '+e.message)}};
 async function decodeBackup(file){const obj=JSON.parse(await file.text());if(obj.format!=='BPC-ENC-1')return obj;const password=prompt('Password del backup cifrato');if(password===null)throw Error('Operazione annullata');const key=await deriveKey(password,unb64(obj.salt));const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(obj.iv)},key,unb64(obj.ciphertext));return JSON.parse(dec.decode(plain))}
 
+
+const CONTROL_STATES_KEY='bpc-control-states-v31';
+let controlStates={};
+try{controlStates=JSON.parse(localStorage.getItem(CONTROL_STATES_KEY)||'{}')||{}}catch(e){controlStates={}}
+let controlCache=[];
+const controlAreas={totals:'Quadratura',salary:'Retribuzione',sickness:'Malattia',leave:'Ferie e PAR/ROL',tax:'Fisco e contributi',thirteenth:'Tredicesima',tfr:'TFR'};
+const controlOutcomes={ok:'Coerente',review:'Da approfondire',issue:'Possibile incongruenza',unknown:'Dati insufficienti'};
+const controlWorkflowNames={open:'Da verificare',reviewing:'In verifica',resolved:'Verificato'};
+function checkSource(r,terms){if(!r.text)return 'Testo originale non disponibile: verifica il PDF.';const lines=r.text.split(/\n/).map(x=>x.trim()).filter(Boolean);let found=lines.filter(x=>terms.some(t=>t.test(x))).slice(0,4);return found.length?found.join('\n'):'Voce non individuata nel testo estratto. Verifica il PDF originale.'}
+function makeCheck(r,area,code,outcome,title,explanation,evidence,method,source){
+ return {id:String(r.id)+'|'+code,period:r.period,month:r.month,area,code,outcome,title,explanation,evidence,method,source:source||'',recordId:r.id};
+}
+function generateControls(rs){
+ const checks=[],sorted=[...rs].sort((a,b)=>a.month-b.month);
+ for(let i=0;i<sorted.length;i++){
+  const r=sorted[i],f=r.fields,prev=sorted[i-1],p=prev?.fields,add=(area,code,outcome,title,explanation,evidence,method,source)=>checks.push(makeCheck(r,area,code,outcome,title,explanation,evidence,method,source));
+  const all=[f.gross,f.deductions,f.net].every(Number.isFinite);
+  const delta=all?Math.round((f.gross-f.deductions-f.net)*100)/100:null;
+  add('totals','quadratura',!all?'unknown':Math.abs(delta)>.02?'issue':'ok','Quadratura del cedolino',!all?'Uno o più importi non sono stati riconosciuti.':'Verifica che il totale competenze, meno le trattenute, coincida con il netto indicato.',all?'Competenze '+euro(f.gross)+' − trattenute '+euro(f.deductions)+' − netto '+euro(f.net)+' = '+euro(delta):'Competenze: '+euro(f.gross)+'; trattenute: '+euro(f.deductions)+'; netto: '+euro(f.net),'Differenza = competenze − trattenute − netto. Tolleranza di arrotondamento: € 0,02.',checkSource(r,[/TOTALE COMPETENZE/i,/TOTALE TRATTENUTE/i,/NETTO/i]));
+  if(prev&&Number.isFinite(f.net)&&Number.isFinite(p.net)&&p.net!==0){
+   const diff=f.net-p.net,pct=diff/p.net*100;
+   add('salary','net-change',Math.abs(pct)>25?'review':'ok','Variazione del netto',Math.abs(pct)>25?'Variazione superiore al 25%: confronta premi, assenze, conguagli e trattenute. Non è automaticamente un errore.':'La variazione del netto rientra nella soglia di attenzione configurata per questa verifica.',prev.period+': '+euro(p.net)+'; '+r.period+': '+euro(f.net)+'; differenza '+euro(diff)+' ('+fmt(pct)+'%).','(Netto attuale − netto precedente) ÷ netto precedente × 100. Soglia di attenzione: 25%.',checkSource(r,[/NETTO/i]));
+  }
+  if(prev&&Number.isFinite(f.base)&&Number.isFinite(p.base)){
+   const diff=f.base-p.base;
+   add('salary','base-change',Math.abs(diff)>.02?'review':'ok','Retribuzione fissa',Math.abs(diff)>.02?'La retribuzione fissa è cambiata. Verifica aumenti contrattuali, scatti e voci individuali.':'Nessuna variazione rilevata nella retribuzione fissa.',prev.period+': '+euro(p.base)+'; '+r.period+': '+euro(f.base)+'; variazione '+euro(diff),'Differenza tra le retribuzioni fisse dei due cedolini.',checkSource(r,[/MINIMO/i,/RETRIBUZIONE/i,/SUPERMINIMO/i]));
+  }
+  const illness=absenceEntries(r).filter(e=>['sickLost','sickCarency','sickInps','sickIntegration','sickPenalty'].includes(e.type));
+  if(illness.length){
+   const hours=illness.filter(e=>e.type==='sickLost').reduce((n,e)=>n+e.value,0);
+   add('sickness','illness', 'review','Malattia: ore e trattamento','Sono presenti voci di malattia. Carenza, indennità INPS, integrazioni e penalizzazioni vanno verificate insieme, evitando di sommare ore riferite alla stessa assenza.','Ore perse rilevate nel cedolino: '+fmt(hours)+'; voci trovate: '+illness.length+'.','Il cedolino può contabilizzare assenze del mese precedente. Il trattamento economico richiede le regole contrattuali e aziendali.',illness.map(e=>e.sourceLine).slice(0,6).join('\n'));
+  }
+  const leave=absenceEntries(r).filter(e=>e.type==='vacation'||e.type==='rol');
+  if(leave.length){
+   add('leave','leave-used','review','Ferie e permessi utilizzati','Verifica che gli utilizzi corrispondano alle assenze effettive e che siano riferiti al mese corretto.','Ferie rilevate: '+fmt(leave.filter(e=>e.type==='vacation').reduce((n,e)=>n+e.value,0))+' giorni; PAR/ROL: '+fmt(leave.filter(e=>e.type==='rol').reduce((n,e)=>n+e.value,0))+' ore.','Quantità rilevate dalle righe FERIE FRUITE e PAR FRUITI. Non vengono attribuite date non presenti.',leave.map(e=>e.sourceLine).slice(0,6).join('\n'));
+  }
+  if(prev&&[f.holidayPrev,f.holidayIndividual,p.holidayPrev,p.holidayIndividual].every(Number.isFinite)){
+   const a=f.holidayPrev+f.holidayIndividual,b=p.holidayPrev+p.holidayIndividual;
+   add('leave','leave-balance',Math.abs(a-b)>5?'review':'ok','Variazione ferie residue','Il saldo comprende quote individuali e di anni precedenti. La differenza tra mesi non dimostra da sola un errore: occorre considerare maturazione e utilizzi.',prev.period+': '+fmt(b)+' giorni; '+r.period+': '+fmt(a)+' giorni; variazione '+fmt(a-b)+' giorni.','Somma delle due componenti di ferie residue disponibili. Soglia di attenzione per variazioni assolute oltre 5 giorni.',checkSource(r,[/FERIE/i,/RIMANENZA/i]));
+  }
+  if(Number.isFinite(f.taxable)&&Number.isFinite(f.tax)){
+   add('tax','tax','review','Imponibile e IRPEF','Gli importi sono stati rilevati, ma il programma non può confermare la correttezza dell’IRPEF senza tutte le detrazioni, le aliquote applicabili e gli eventuali conguagli.','Imponibile fiscale: '+euro(f.taxable)+'; IRPEF netta: '+euro(f.tax)+'.','Confronto informativo dei valori estratti; nessuna presunzione di errore.',checkSource(r,[/IMPONIBILE FISCALE/i,/IRPEF/i]));
+  }else{
+   add('tax','tax','unknown','Verifica fiscale','Dati fiscali insufficienti per una valutazione automatica.','Imponibile: '+euro(f.taxable)+'; IRPEF: '+euro(f.tax)+'.','Sono necessari i dati del cedolino e le regole fiscali applicabili.',checkSource(r,[/IMPONIBILE/i,/IRPEF/i]));
+  }
+  if(Number.isFinite(f.inps)){
+   add('tax','inps','review','Contributi previdenziali','Importo INPS individuato. La correttezza dell’aliquota non può essere stabilita senza imponibile contributivo e posizione assicurativa.','Contributi rilevati: '+euro(f.inps)+'.','Controllo di presenza e tracciabilità, non verifica normativa.',checkSource(r,[/CONTRIBUTI/i,/INPS/i,/IVS/i]));
+  }
+  if(Number.isFinite(f.thirteenth)||Number.isFinite(f.thirteenthAdvance)){
+   add('thirteenth','thirteenth','review','Tredicesima e anticipi','Verifica maturazione, importo lordo e recupero di eventuali anticipi; un anticipo può essere stato pagato con bonifico separato.','Tredicesima lorda: '+euro(f.thirteenth)+'; recupero anticipo: '+euro(f.thirteenthAdvance)+'.','Confronto informativo delle voci estratte. La quadratura richiede anche il pagamento dell’anticipo.',checkSource(r,[/13\^/i,/TREDICESIMA/i,/ANTICIPO/i]));
+  }
+  if(Number.isFinite(f.tfr)||Number.isFinite(f.tfrFund)){
+   add('tfr','tfr','review','TFR e destinazione','Controlla la quota maturata e l’eventuale destinazione al fondo. Non è possibile certificare il TFR annuale con il solo dato mensile.','Quota TFR: '+euro(f.tfr)+'; TFR al fondo: '+euro(f.tfrFund)+'.','Verifica di presenza dei valori, non ricalcolo legale.',checkSource(r,[/TFR/i]));
+  }
+ }
+ return checks;
+}
+function controlState(c){return ['open','reviewing','resolved'].includes(controlStates[c.id])?controlStates[c.id]:'open'}
+function controlFilters(){return {month:$('controlMonth').value,area:$('controlArea').value,outcome:$('controlSeverity').value,workflow:$('controlWorkflow').value}}
+function filteredControls(){const f=controlFilters();return controlCache.filter(c=>(f.month==='all'||String(c.month)===f.month)&&(f.area==='all'||c.area===f.area)&&(f.outcome==='all'||c.outcome===f.outcome)&&(f.workflow==='all'||controlState(c)===f.workflow))}
+function renderControlResults(){
+ const rows=filteredControls(),all=controlCache;
+ const counts={ok:0,review:0,issue:0,unknown:0};all.forEach(c=>counts[c.outcome]++);
+ $('controlMetrics').innerHTML=[['ok','Coerenti'],['review','Da approfondire'],['issue','Possibili incongruenze'],['unknown','Dati insufficienti']].map(([key,title])=>'<div class="control-stat '+key+'"><span>'+title+'</span><strong>'+counts[key]+'</strong></div>').join('');
+ $('controlCount').textContent=rows.length+' verifiche visualizzate su '+all.length+'. Le schede sono ordinate per cedolino.';
+ $('controlResults').innerHTML=rows.length?rows.map(c=>'<details class="control-item"><summary><span class="control-status '+c.outcome+'">'+safe(controlOutcomes[c.outcome])+'</span><div class="control-item-main"><strong>'+safe(c.title)+'</strong><small>'+safe(c.period)+' · '+safe(controlAreas[c.area])+'</small></div></summary><div class="control-detail"><h3>Che cosa significa</h3><p>'+safe(c.explanation)+'</p><h3>Valori rilevati</h3><p>'+safe(c.evidence)+'</p><h3>Metodo di controllo</h3><p>'+safe(c.method)+'</p><h3>Riferimento al cedolino</h3><div class="control-source">'+safe(c.source||'Nessuna riga testuale disponibile.')+'</div><div class="control-workflow"><label for="control-state-'+safe(c.id).replace(/[^a-zA-Z0-9_-]/g,'_')+'">Stato personale</label><select data-control-state="'+safe(c.id)+'" id="control-state-'+safe(c.id).replace(/[^a-zA-Z0-9_-]/g,'_')+'">'+Object.entries(controlWorkflowNames).map(([v,n])=>'<option value="'+v+'" '+(controlState(c)===v?'selected':'')+'>'+n+'</option>').join('')+'</select></div></div></details>').join(''):'<div class="card"><p class="muted">Nessun controllo corrisponde ai filtri scelti.</p></div>';
+}
+function renderControlCenter(rs){
+ controlCache=generateControls(rs);
+ const select=$('controlMonth'),current=select.value;
+ select.innerHTML='<option value="all">Tutti i mesi</option>'+rs.map(r=>'<option value="'+r.month+'">'+safe(r.period)+'</option>').join('');
+ select.value=[...select.options].some(o=>o.value===current)?current:'all';
+ renderControlResults();
+}
+['controlMonth','controlArea','controlSeverity','controlWorkflow'].forEach(id=>$(id).addEventListener('change',renderControlResults));
+$('controlReset').onclick=()=>{['controlMonth','controlArea','controlSeverity','controlWorkflow'].forEach(id=>$(id).value='all');renderControlResults()};
+$('controlResults').addEventListener('change',e=>{const el=e.target;if(!el.matches('[data-control-state]'))return;controlStates[el.dataset.controlState]=el.value;try{localStorage.setItem(CONTROL_STATES_KEY,JSON.stringify(controlStates))}catch(err){alert('Impossibile salvare lo stato: memoria del browser non disponibile.')}renderControlResults()});
+$('controlCsv').onclick=()=>{const rows=[['Cedolino','Area','Esito','Titolo','Valori','Metodo','Stato'],...filteredControls().map(c=>[c.period,controlAreas[c.area],controlOutcomes[c.outcome],c.title,c.evidence,c.method,controlWorkflowNames[controlState(c)]])];const csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');download('bustapaga-controlli-'+$('year').value+'.csv','\ufeff'+csv,'text/csv;charset=utf-8')};
+
 function openTab(name){const b=document.querySelector('[data-tab="'+name+'"]');if(b){b.click();window.scrollTo({top:0,behavior:'smooth'})}}
 $('welcomeImport').onclick=()=>openTab('import');
 $('welcomeRestore').onclick=()=>{openTab('settings');$('restore').scrollIntoView({behavior:'smooth',block:'center'})};
