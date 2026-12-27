@@ -4,11 +4,25 @@ on:
   push:
     paths:
       - 'android/**'
+      - 'tests/**'
       - 'index.html'
       - '.github/workflows/android-build.yml'
 permissions:
   contents: read
 jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/regression.mjs
+      - run: |
+          npm install --no-save playwright@1.51.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8877 --bind 127.0.0.1 >/tmp/bpc-server.log 2>&1 &
+          node tests/browser40.mjs
   build:
     runs-on: ubuntu-latest
     steps:
@@ -20,20 +34,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: |
+          javac -d /tmp/bpc-parser android/app/src/main/java/it/bustapagacontrol/app/BankNoticeParser.java android/tests/BankNoticeParserTest.java
+          java -cp /tmp/bpc-parser it.bustapagacontrol.app.BankNoticeParserTest
+      - uses: android-actions/setup-android@v3
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
       - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - run: bash android/prepare-assets.sh
-      - run: node tests/regression.mjs
-      - run: |
-          javac -d /tmp/bpc-parser android/app/src/main/java/it/bustapagacontrol/app/BankNoticeParser.java android/tests/BankNoticeParserTest.java
-          java -cp /tmp/bpc-parser it.bustapagacontrol.app.BankNoticeParserTest
-      - run: |
-          npm install --no-save playwright@1.51.1
-          npx playwright install --with-deps chromium
-          python3 -m http.server 8877 --bind 127.0.0.1 >/tmp/bpc-server.log 2>&1 &
-          node tests/browser40.mjs
       - run: gradle -p android --no-daemon :app:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
