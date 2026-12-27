@@ -38,10 +38,11 @@ jobs:
           javac -d /tmp/bpc-parser android/app/src/main/java/it/bustapagacontrol/app/BankNoticeParser.java android/tests/BankNoticeParserTest.java
           java -cp /tmp/bpc-parser it.bustapagacontrol.app.BankNoticeParserTest
       - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-35 build-tools;35.0.0'
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - run: bash android/prepare-assets.sh
       - run: gradle -p android --no-daemon :app:assembleDebug
       - uses: actions/upload-artifact@v4
