@@ -147,3 +147,28 @@ assert.match(html,/rel="noopener noreferrer"/);assert.doesNotMatch(html,/https?:
 console.log('PASS 3.3: migration and legacy merge, 3 modes, recurring forecasts not recorded as paid, exact mixed integration after verification, cap, duplicate checks including imports, typed deposits, external pause warning, encrypted backup, future reminders, write conflict and corrupt-state protection.');
 
 if(process.env.BPC_PDF_TEXT){context.__actualPdfText=fs.readFileSync(process.env.BPC_PDF_TEXT,'utf8');const extracted=result("parsePayslip(__actualPdfText,'cedolino-sintetico.pdf')");assert.equal(extracted.fields.net,2300);assert.equal(extracted.id,'2027-01');console.log('PASS: synthetic PDF text extracted by local PDF.js and parsed by app.');}
+
+// 3.3.1: source-bank compatibility, clean default, persisted selection, safe change.
+assert.equal(run('savingsDefault().settings.source'),'fineco');
+const old33=JSON.parse(JSON.stringify(backup33.savings));delete old33.settings.source;context.__old33=old33;
+assert.equal(run('normalizeSavings(__old33).settings.source'),'bancoposta');
+assert.equal(run('normalizeSavings(__legacy).settings.source'),'fineco');
+assert.equal(run('normalizeSavings(__old33).payments.length'),3);
+assert.equal(run('savings.settings.source'),'fineco');
+assert.match(elements.get('saveBankTitle').textContent,/Fineco/);
+elements.get('saveSource').value='bancoposta';elements.get('saveSettingsForm').onsubmit({preventDefault(){}});
+assert.match(alerts.pop(),/Prima di cambiare conto/);assert.equal(run('savings.settings.source'),'fineco');
+elements.get('saveSource').value='fineco';elements.get('saveFixedActive').checked=false;elements.get('saveSettingsForm').onsubmit({preventDefault(){}});
+assert.equal(run('savings.settings.fixedActive'),false);
+const itemsBefore=run('savings.payments.length');
+elements.get('saveSource').value='bancoposta';confirmResult=false;elements.get('saveSettingsForm').onsubmit({preventDefault(){}});
+assert.equal(run('savings.settings.source'),'fineco');
+confirmResult=true;elements.get('saveSettingsForm').onsubmit({preventDefault(){}});
+assert.equal(run('savings.settings.source'),'bancoposta');assert.equal(run('savings.payments.length'),itemsBefore);
+assert.equal(run('normalizeSavings(JSON.parse(localStorage.getItem(SAVINGS_KEY))).settings.source'),'bancoposta');
+elements.get('saveSource').value='fineco';elements.get('saveSettingsForm').onsubmit({preventDefault(){}});
+assert.equal(run('savings.settings.source'),'fineco');assert.equal(run('savings.payments.length'),itemsBefore);
+assert.match(elements.get('saveBankTitle').textContent,/Fineco/);
+assert.match(html,/help\.finecobank\.com/);assert.match(html,/saveFinecoHelp/);
+assert.equal(alerts.length,0);
+console.log('PASS 3.3.1: Fineco bank option, migration, guarded source switching, payment preservation, bank links.');
