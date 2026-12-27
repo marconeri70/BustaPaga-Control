@@ -39,12 +39,36 @@ input,select,textarea{background:#0b2944;border-color:#45708a;color:#f0fbff;min-
 .control-status{border-radius:8px;padding:5px 8px;font-size:11px;font-weight:750;white-space:nowrap}.control-status.ok{background:#123d3a;color:#70edc7}.control-status.review{background:#594524;color:#ffda8b}.control-status.issue{background:#582e3a;color:#ff9da8}.control-status.unknown{background:#304257;color:#c9d8e6}
 .control-item-main{flex:1;min-width:0}.control-item-main strong{display:block;font-size:15px}.control-item-main small{display:block;color:#a9c5d5;margin-top:3px}.control-detail{border-top:1px solid #31546b;padding:15px;line-height:1.55}.control-detail h3{font-size:14px;margin:12px 0 5px;color:#6ee6d7}.control-detail p{margin:5px 0}.control-source{padding:10px;background:#071e32;border-left:3px solid #37bfc3;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}.control-workflow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:13px}.control-workflow select{min-width:160px}.control-workflow label{font-size:13px}
 @media(max-width:720px){.control-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.control-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.control-hero-icon{width:48px;height:48px;font-size:25px}.control-item summary{flex-wrap:wrap}.control-status{order:2}.control-item-main{flex-basis:60%}}
+/* Risparmio 3.2 */
+.year-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:8px 14px;border:1px solid var(--border);border-radius:14px;background:#0d2b43}
+.year-bar label{margin:0;color:#b9dbe5}.year-bar select{min-width:105px}
+.save-hero{position:relative;overflow:hidden;padding:clamp(20px,4vw,36px);border:1px solid #3ca99780;border-radius:24px;margin-bottom:16px;background:radial-gradient(ellipse at 95% 0%,#1d725f80,transparent 58%),linear-gradient(125deg,#0d304a,#10443f);display:flex;justify-content:space-between;align-items:center;gap:18px}
+.save-hero h2{font-size:clamp(25px,5vw,36px);letter-spacing:-.7px;margin:7px 0}.save-hero p{margin:0;color:#c5e7df;max-width:560px}.save-rate{font-size:clamp(29px,6vw,48px);font-weight:850;color:#9cf4c6;white-space:nowrap;letter-spacing:-2px}
+.save-rate small{display:block;font-size:12px;letter-spacing:0;text-align:right;font-weight:600;color:#c5e7df}
+.save-metrics .metric strong{color:#8cf0bb}.save-metrics .metric:nth-child(2) strong{color:#76e5ec}.save-metrics .metric:nth-child(3) strong{color:#ffd27b}
+.save-progress{height:13px;border-radius:100px;background:#213e50;overflow:hidden;margin:12px 0}.save-progress span{display:block;height:100%;border-radius:100px;background:linear-gradient(90deg,#14b3ad,#95f0a8)}
+.save-goal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.save-goal-head h2{margin:0}.save-goal-number{font-variant-numeric:tabular-nums;color:#a7f4ce;font-size:23px;font-weight:800}
+.save-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.save-chart-grid>.card{min-width:0}
+.save-chart{overflow-x:auto}.save-plot{display:grid;grid-template-columns:repeat(12,minmax(23px,1fr));gap:5px;min-width:337px;padding:12px 0 4px;align-items:end}
+.save-column{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}.save-bars{display:flex;justify-content:center;align-items:flex-end;gap:3px;height:135px;width:100%;background:repeating-linear-gradient(to top,#9bc7d21a 0 1px,transparent 1px 33.75px);border-bottom:1px solid #466a7a}
+.save-bar{width:37%;min-height:0;border-radius:5px 5px 0 0;background:#46a8d1}.save-bar.paid{background:linear-gradient(#a0f4bd,#20a58e)}.save-bar.missing{opacity:.22;height:2px!important}.save-column small{font-size:10px;color:#b2cad5}
+.save-legend{display:flex;align-items:center;gap:15px;flex-wrap:wrap;color:#b9d3df;font-size:12px}.save-legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:5px;background:#46a8d1}.save-legend i.paid{background:#80e7ae}
+.save-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.save-form input,.save-form select{width:100%;min-width:0}.save-checkbox{display:flex;align-items:center;gap:10px;margin:12px 0;font-size:14px}.save-checkbox input{min-height:0;width:20px;height:20px;accent-color:#58d4ba}
+.save-section-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}.save-section-head h2{margin:0}.save-section-head select{min-width:140px}
+.save-month-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.save-month{padding:15px;border:1px solid #33586a;border-radius:16px;background:linear-gradient(135deg,#102f45,#0d263b);min-width:0}
+.save-month header{all:unset;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:10px}.save-month h3{margin:0;font-size:16px}.save-status{font-size:11px;border-radius:100px;background:#264158;padding:4px 8px;color:#c4d9e3;font-weight:700}.save-status.done{background:#144e3f;color:#b5f7c9}.save-status.partial,.save-status.due{background:#594524;color:#ffdd91}.save-status.late{background:#5b3444;color:#ffb1b8}
+.save-month-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.save-month-values small{display:block;color:#a5c4d4;font-size:11px}.save-month-values strong{display:block;font-size:clamp(13px,2.1vw,18px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin-top:4px}.save-month-values strong.paid{color:#93edbc}.save-month p{margin:5px 0;font-size:12px}.save-month .actions button{font-size:12px;padding:9px 10px}.save-month .actions{margin-top:9px}
+.save-quick{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.save-quick h2{margin:0 0 5px}.save-quick p{margin:0}.save-quick button{background:linear-gradient(120deg,#16775f,#109b84)}
+#saveHistory table{min-width:570px}#saveHistory button{font-size:12px;padding:8px 10px}#saveNotice{min-height:1.5em;margin:8px 0}
+@media(max-width:720px){.save-chart-grid,.save-month-list{grid-template-columns:1fr}.save-hero{align-items:flex-start}.save-hero p{font-size:13px}.save-rate{font-size:33px}.save-plot{min-width:300px;gap:3px}.save-bars{height:115px}.save-month-values strong{font-size:16px}.save-month .actions button{min-height:42px}}
 </style></head>
-<body><header><div class="brand"><img src="icon-192.png" alt="" width="64" height="64"><div><h1>BustaPaga <span>Control</span></h1><p>Archivio privato, confronti e verifiche dei cedolini · Versione 3.1.1</p></div></div></header>
+<body><header><div class="brand"><img src="icon-192.png" alt="" width="64" height="64"><div><h1>BustaPaga <span>Control</span></h1><p>Archivio privato, confronti e verifiche dei cedolini · Versione 3.2</p></div></div></header>
 <main>
 <nav class="tabs" aria-label="Sezioni">
-<button data-tab="dashboard" class="active">Panoramica</button><button data-tab="illness">Malattia</button><button data-tab="vacation">Ferie e permessi</button><button data-tab="calendar">Calendario</button><button data-tab="archive">Archivio</button><button data-tab="checks">Controlli</button><button data-tab="assistant">Assistente</button><button data-tab="import">Importa</button><button data-tab="settings">Dati e privacy</button>
+<button data-tab="dashboard" class="active">Panoramica</button><button data-tab="savings">Risparmio</button><button data-tab="illness">Malattia</button><button data-tab="vacation">Ferie e permessi</button><button data-tab="calendar">Calendario</button><button data-tab="archive">Archivio</button><button data-tab="checks">Controlli</button><button data-tab="assistant">Assistente</button><button data-tab="import">Importa</button><button data-tab="settings">Dati e privacy</button>
 </nav>
+<div class="year-bar"><label for="year">Anno di riferimento</label><select id="year"></select></div>
 <section id="dashboard" class="panel"><div class="action-hero"><div><h2>Il tuo stipendio, sotto controllo</h2><p>Importa un cedolino per aggiornare automaticamente tutti i riepiloghi.</p></div><button id="quickImport">＋ Carica cedolino</button></div>
 <div class="card" id="welcome" style="display:none;background:linear-gradient(130deg,#103854,#06263a);border:1px solid #21b6c4;padding:24px">
 <div style="font-size:38px" aria-hidden="true">📄✨</div>
@@ -53,9 +77,27 @@ input,select,textarea{background:#0b2944;border-color:#45708a;color:#f0fbff;min-
 <div class="actions"><button id="welcomeImport" style="background:linear-gradient(90deg,#00a6d9,#00cfb9);color:#062538;font-weight:800;padding:15px 20px">📤 Carica buste paga</button><button id="welcomeRestore" class="secondary">♻️ Ripristina backup</button></div>
 <p class="small" style="opacity:.8">🔒 I cedolini restano nel tuo dispositivo, non su GitHub.</p></div>
 <div class="card" id="incomplete" style="display:none"><h2>Completa il tuo archivio</h2><p id="missingMonths"></p><button id="missingImport">Aggiungi i mesi mancanti</button></div>
-<div class="card"><h2>Riepilogo</h2><div class="fields"><div><label for="year">Anno</label><select id="year"></select></div></div><div class="grid" id="metrics"></div></div>
+<div class="card"><h2>Riepilogo</h2><div class="grid" id="metrics"></div></div>
+<div class="card save-quick"><div><h2>Il tuo piano di risparmio</h2><p id="saveQuickText" class="muted small">10% del netto</p></div><button id="saveQuick">Apri risparmio</button></div>
 <div class="card"><h2>Andamento dello stipendio netto</h2><div id="chart"></div></div>
 <div class="card"><h2>Confronto mensile</h2><div class="scroll"><table><thead><tr><th>Mese</th><th>Netto</th><th>Competenze</th><th>Trattenute</th><th>Ferie residue</th><th>Esito</th></tr></thead><tbody id="comparison"></tbody></table></div></div>
+</section>
+<section id="savings" class="panel hidden">
+<div class="save-hero"><div><h2>Risparmio automatico</h2><p>Una quota di ogni stipendio per il tuo libretto. Il calcolo si aggiorna con i cedolini. Registri tu i versamenti realmente effettuati: l’app non dispone bonifici.</p></div><div class="save-rate"><span id="saveRate">10%</span><small>del netto</small></div></div>
+<div class="grid save-metrics" id="saveMetrics" aria-live="polite"></div>
+<div class="card" style="margin-top:16px"><div class="save-goal-head"><h2>Obiettivo annuale</h2><strong id="saveGoalValue" class="save-goal-number">—</strong></div><div id="saveGoalProgress" class="save-progress" role="progressbar" aria-label="Obiettivo annuale" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div><p id="saveGoalText" class="muted small"></p><p id="saveReminder" role="status"></p></div>
+<div class="save-chart-grid"><div class="card"><h2>Quota mensile e versamenti</h2><div class="save-legend"><span><i></i>Previsto</span><span><i class="paid"></i>Versato</span></div><div id="saveChartMonthly" class="save-chart"></div></div><div class="card"><h2>Crescita del risparmio</h2><div class="save-legend"><span><i></i>Previsto cumulato</span><span><i class="paid"></i>Versato cumulato</span></div><div id="saveChartCumulative" class="save-chart"></div></div></div>
+<details class="card" id="saveSettings"><summary>Impostazioni del piano</summary>
+<form id="saveSettingsForm">
+<label class="save-checkbox"><input type="checkbox" id="saveEnabled" checked> Calcola automaticamente la quota dai cedolini</label>
+<div class="save-form"><div><label for="savePercent">Percentuale del netto (%)</label><input id="savePercent" type="number" min="0" max="100" step="0.01" value="10" required></div><div><label for="saveDueDay">Giorno previsto del mese</label><input id="saveDueDay" type="number" min="1" max="31" step="1" value="15" required></div><div><label for="saveGoal">Obiettivo annuo (€ · 0 = nessuno)</label><input id="saveGoal" type="number" min="0" max="100000000" step="0.01" value="0" required></div><div><label for="saveDestination">Nome destinazione</label><input id="saveDestination" maxlength="60" value="Libretto di risparmio"></div></div>
+<p class="small muted">Le impostazioni valgono per tutti gli anni. Il giorno viene adattato alla durata del mese. I promemoria sono visibili nell’app, non notifiche a schermata chiusa. Per escludere premi o tredicesima, indica nella singola mensilità il loro importo netto verificato; le voci lorde non vengono sottratte.</p>
+<div class="actions"><button type="submit">Salva impostazioni</button></div>
+</form></details>
+<div class="card" id="savePlanCard"><div class="save-section-head"><h2>Piano mensile <span id="saveYearLabel"></span></h2><select id="saveFilter" aria-label="Filtra mensilità"><option value="all">Tutti i mesi</option><option value="due">Da completare</option><option value="done">Completati</option><option value="missing">Senza quota calcolabile</option></select></div><div id="saveMonths" class="save-month-list"></div><p class="small muted">La quota è arrotondata al centesimo. Un netto assente non viene trattato come zero. I versamenti si possono registrare anche senza un cedolino.</p></div>
+<div class="card hidden" id="saveExclusionEditor"><h2>Escludi una parte del netto</h2><p id="saveExclusionLabel" class="muted"></p><form id="saveExclusionForm"><label for="saveExclusion">Importo netto da escludere (€)</label><input id="saveExclusion" type="number" min="0" max="100000000" step="0.01" required><p class="small muted">Inserisci esclusivamente l’importo netto effettivo di premi, arretrati o tredicesima che non vuoi includere. Inserisci 0 per includere tutto.</p><div class="actions"><button type="submit">Salva esclusione</button><button type="button" class="secondary" id="saveExclusionCancel">Annulla</button></div></form></div>
+<div class="card" id="savePaymentCard"><h2 id="savePaymentTitle">Registra un versamento</h2><p class="muted small">Registra solo un trasferimento già eseguito. Puoi registrare più versamenti per lo stesso mese e correggerli successivamente.</p><form id="savePaymentForm"><div class="save-form"><div><label for="savePaymentMonth">Mese di competenza</label><select id="savePaymentMonth" required></select></div><div><label for="savePaymentAmount">Importo versato (€)</label><input id="savePaymentAmount" type="number" min="0.01" max="100000000" step="0.01" required placeholder="0,00"></div><div><label for="savePaymentDate">Data effettiva</label><input id="savePaymentDate" type="date" required></div><div><label for="savePaymentNote">Nota (facoltativa)</label><input id="savePaymentNote" maxlength="100" placeholder="Es. versamento mensile"></div></div><div class="actions"><button type="submit" id="savePaymentSubmit">Registra versamento</button><button type="button" class="secondary hidden" id="savePaymentCancel">Annulla modifica</button></div></form><p id="saveNotice" class="small" role="status" aria-live="polite"></p></div>
+<div class="card"><div class="save-section-head"><h2>Registro versamenti</h2><button id="saveExport" class="secondary">Esporta CSV</button></div><div id="saveHistory" class="scroll"></div><p class="small muted">Il registro è riferito all’anno di competenza, anche quando il trasferimento viene effettuato in un altro anno. I dati restano sul dispositivo e sono inclusi nei backup.</p></div>
 </section>
 <section id="illness" class="panel hidden">
 <div class="card"><h2>Malattia: giorni, ore e importi</h2><p class="muted">I cedolini SKF riportano normalmente nel mese di paga le assenze del mese precedente. Il riepilogo è quindi organizzato per <strong>mese dell’assenza</strong>, non per mese di emissione del cedolino.</p><div id="illnessSummary" class="grid"></div></div>
@@ -81,8 +123,8 @@ input,select,textarea{background:#0b2944;border-color:#45708a;color:#f0fbff;min-
 <div><label for="controlArea">Area</label><select id="controlArea"><option value="all">Tutte le aree</option><option value="totals">Quadratura</option><option value="salary">Retribuzione</option><option value="sickness">Malattia</option><option value="leave">Ferie e PAR/ROL</option><option value="tax">Fisco e contributi</option><option value="thirteenth">Tredicesima</option><option value="tfr">TFR</option></select></div>
 <div><label for="controlSeverity">Esito</label><select id="controlSeverity"><option value="all">Tutti gli esiti</option><option value="ok">Coerenti</option><option value="review">Da approfondire</option><option value="issue">Possibili incongruenze</option><option value="unknown">Dati insufficienti</option></select></div>
 <div><label for="controlWorkflow">Stato</label><select id="controlWorkflow"><option value="all">Tutti gli stati</option><option value="open">Da verificare</option><option value="reviewing">In verifica</option><option value="resolved">Verificato</option></select></div>
-</div><div class="actions"><button id="controlReset" class="secondary">Azzera filtri</button><button id="controlCsv">Esporta controlli CSV</button></div><p id="controlCount" class="small muted" aria-live="polite"></p></div>
-<div id="controlResults"></div><details class="card"><summary><strong>Qualità dei dati estratti</strong></summary><div id="quality"></div></details>
+</div><div class="actions"><button id="controlReset" class="secondary">Azzera filtri</button><button id="controlCsv">Esporta controlli CSV</button><button id="qualityShortcut" class="secondary">Qualità dati estratti</button></div><p id="controlCount" class="small muted" aria-live="polite"></p></div>
+<div id="controlResults"></div><details class="card" id="qualityCard"><summary><strong>Qualità dei dati estratti</strong></summary><div id="quality"></div></details>
 <div class="card"><h2>Come leggere i risultati</h2><p><strong>Coerente</strong> significa che il controllo specifico è superato, non che l'intero cedolino sia corretto. <strong>Possibile incongruenza</strong> richiede una verifica dei dati e delle regole applicabili. <strong>Dati insufficienti</strong> significa che il programma non può esprimere un giudizio.</p><p class="small muted">Le regole contrattuali, le percentuali di malattia, la tassazione dei premi e il calcolo del TFR richiedono fonti contrattuali e informazioni ulteriori. Le segnalazioni sono indicative.</p></div>
 </section>
 <section id="assistant" class="panel hidden"><div class="card"><h2>Chiedi ai tuoi cedolini</h2><p class="muted">Assistente locale: nessuna domanda o dato inviato a servizi esterni.</p><div class="assistant-questions"><button class="secondary" data-question="Perché ho preso meno?">Confronta i netti</button><button class="secondary" data-question="Quanto ho guadagnato?">Netto annuale</button><button class="secondary" data-question="Quante ferie ho?">Ferie residue</button><button class="secondary" data-question="Quanta malattia?">Malattia</button></div><label for="assistantQuestion">Domanda</label><textarea id="assistantQuestion" rows="3" placeholder="Es. Quante ferie ho?"></textarea><div class="actions"><button id="askAssistant">Analizza i miei dati</button></div><p id="assistantAnswer" role="status" aria-live="polite"></p></div></section>
@@ -104,7 +146,7 @@ const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 let records=[],selected=null,days=[],selectedDate=null;
 const DB='bustapaga-control-v1',STORE='cedolini',DAYSTORE='giornate';
 function dbOpen(){return new Promise((resolve,reject)=>{let r=indexedDB.open(DB,2);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(STORE))r.result.createObjectStore(STORE,{keyPath:'id'});if(!r.result.objectStoreNames.contains(DAYSTORE))r.result.createObjectStore(DAYSTORE,{keyPath:'date'})};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
-async function dbAction(mode,fn,store=STORE){let db=await dbOpen();return new Promise((resolve,reject)=>{let tx=db.transaction(store,mode),req=fn(tx.objectStore(store));req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);tx.oncomplete=()=>db.close()})}
+async function dbAction(mode,fn,store=STORE){let db=await dbOpen();return new Promise((resolve,reject)=>{let tx=db.transaction(store,mode),req=fn(tx.objectStore(store)),result;req.onsuccess=()=>{result=req.result};req.onerror=()=>reject(req.error);tx.oncomplete=()=>{db.close();resolve(result)};tx.onabort=()=>{db.close();reject(tx.error||Error('Transazione annullata'))}})}
 async function load(){records=await dbAction('readonly',s=>s.getAll());days=await dbAction('readonly',s=>s.getAll(),DAYSTORE);render()}
 const put=r=>dbAction('readwrite',s=>s.put(r)),del=id=>dbAction('readwrite',s=>s.delete(id)),clearDB=()=>dbAction('readwrite',s=>s.clear());
 function findAmount(lines,label,offset=1){let i=lines.findIndex(x=>label.test(x));if(i<0)return null;for(let j=i+offset;j<=Math.min(i+offset+3,lines.length-1);j++){let v=nums(lines[j]);if(v.length)return v[0]}return null}
@@ -172,7 +214,7 @@ function parsePayslip(text,filename){
 const lines=text.split(/\n/).map(clean).filter(Boolean);
 let period=lines.find(l=>MONTHS.some(m=>new RegExp('^'+m+' 20\\d\\d$','i').test(l)))||'';
 if(!period){let m=text.match(/\b(Gennaio|Febbraio|Marzo|Aprile|Maggio|Giugno|Luglio|Agosto|Settembre|Ottobre|Novembre|Dicembre)\s+20\d{2}\b/i);period=m?.[0]||''}
-if(!period){let m=filename.match(/2026[_-](\d{1,2})/);if(m)period=MONTHS[+m[1]-1]+' 2026'}
+if(!period){let m=filename.match(/(20\d{2})[_-](0?[1-9]|1[0-2])(?:[_-]|\b)/);if(m)period=MONTHS[+m[2]-1]+' '+m[1]}
 let p=period.match(/(Gennaio|Febbraio|Marzo|Aprile|Maggio|Giugno|Luglio|Agosto|Settembre|Ottobre|Novembre|Dicembre)\s+(20\d{2})/i),month=p?MONTHS.findIndex(m=>m.toLowerCase()===p[1].toLowerCase())+1:null,year=p?+p[2]:null;
 const fields={};for(let k of Object.keys(LABELS))fields[k]=null;
 function lastMatchValue(re,min=1,max=5,required=1,which=-1){let found=null;for(let i=0;i<lines.length;i++){if(!re.test(lines[i]))continue;for(let j=i+min;j<=Math.min(i+max,lines.length-1);j++){let v=nums(lines[j]);if(v.length>=required){found=which<0?v[v.length+which]:v[which];break}}}return found}
@@ -202,7 +244,7 @@ if(f.illnessHours!=null||f.illnessPenalty!=null)a.push({level:'warn',msg:'Voci d
 if(f.thirteenthAdvance!=null)a.push({level:'warn',msg:'Recupero anticipo tredicesima: confronta con l’anticipo effettivamente ricevuto.'});
 return a}
 function yearRecords(){let y=+$('year').value;return records.filter(r=>r.year===y).sort((a,b)=>(a.month||0)-(b.month||0))}
-function render(){let years=[...new Set(records.map(r=>r.year).filter(Boolean))].sort((a,b)=>b-a);if(!years.length)years=[2026];let prev=$('year').value;$('year').replaceChildren();for(let y of years){let o=document.createElement('option');o.value=y;o.textContent=y;$('year').append(o)}$('year').value=years.includes(+prev)?prev:years[0];renderData()}
+function render(){let years=[...new Set([...records.map(r=>r.year),...days.map(d=>+d.date.slice(0,4)),...savings.payments.map(p=>+p.month.slice(0,4)),...Object.keys(savings.exclusions).map(k=>+k.slice(0,4)),new Date().getFullYear()].filter(y=>Number.isInteger(y)&&y>=2000&&y<2100))].sort((a,b)=>b-a);if(!years.length)years=[new Date().getFullYear()];let prev=$('year').value;$('year').replaceChildren();for(let y of years){let o=document.createElement('option');o.value=y;o.textContent=y;$('year').append(o)}$('year').value=years.includes(+prev)?prev:records.length?(records.map(r=>r.year).filter(y=>years.includes(y)).sort((a,b)=>b-a)[0]||years[0]):years[0];renderData()}
 function renderData(){let rs=yearRecords(),valid=rs.filter(r=>Number.isFinite(r.fields.net)),sum=valid.reduce((s,r)=>s+r.fields.net,0),avg=valid.length?sum/valid.length:null;
 $('welcome').style.display=records.length===0?'block':'none';
 $('incomplete').style.display=rs.length>0&&rs.length<12?'block':'none';
@@ -214,6 +256,7 @@ $('comparison').innerHTML=rs.length?rs.map(r=>{let f=r.fields,hol=Number.isFinit
 renderChart(rs);renderAbsences();qualityReport();renderCalendar();
 $('archiveList').innerHTML=records.length?records.slice().sort((a,b)=>b.id.localeCompare(a.id)).map(r=>'<details><summary>'+safe(r.period)+' · '+safe(r.filename)+' · '+euro(r.fields.net)+'</summary><div class="actions"><button data-edit="'+safe(r.id)+'">Correggi valori</button><button class="secondary" data-delete="'+safe(r.id)+'">Elimina</button></div><div class="scroll"><table><tbody>'+Object.entries(LABELS).map(([k,v])=>'<tr><td>'+safe(v)+'</td><td>'+fmt(r.fields[k])+'</td></tr>').join('')+'</tbody></table></div><details><summary>Testo estratto dal PDF</summary><pre>'+safe(r.text||'Nessun testo salvato')+'</pre></details></details>').join(''):'<p class="muted">Archivio vuoto. Vai su Importa per caricare i PDF.</p>';
 renderControlCenter(rs);
+renderSavings();
 }
 
 
@@ -270,7 +313,7 @@ $('calendarGrid').onclick=e=>{let b=e.target.closest('button[data-day]');if(!b)r
 $('saveDay').onclick=async()=>{if(!selectedDate)return;let h=$('dayHours').value.trim(),hours=h===''?null:Number(h);if(hours!==null&&(!Number.isFinite(hours)||hours<0||hours>24))return alert('Inserisci un numero di ore compreso tra 0 e 24.');let d={date:selectedDate,type:$('dayType').value,hours,notes:$('dayNotes').value.trim(),source:'manual',updatedAt:new Date().toISOString()};await dbAction('readwrite',s=>s.put(d),DAYSTORE);$('dayEditor').classList.add('hidden');await load()};
 $('deleteDay').onclick=async()=>{if(!selectedDate)return;if(!days.some(x=>x.date===selectedDate))return alert('Questa data proviene dal cedolino. Puoi confermarla o correggerla, ma per eliminarla dalla fonte occorre correggere il documento importato.');if(confirm('Rimuovere la registrazione di '+selectedDate+'?')){await dbAction('readwrite',s=>s.delete(selectedDate),DAYSTORE);$('dayEditor').classList.add('hidden');await load()}};
 $('closeDay').onclick=()=>{$('dayEditor').classList.add('hidden')};
-function renderChart(rs){let valid=rs.filter(r=>Number.isFinite(r.fields.net));if(!valid.length){$('chart').innerHTML='<p class="muted">Carica cedolini per visualizzare il grafico.</p>';return}let max=Math.max(...valid.map(r=>r.fields.net),1),w=760,h=250,pad=40,bw=Math.min(43,600/valid.length),step=670/valid.length;let bars=valid.map((r,i)=>{let x=60+i*step,y=205-r.fields.net/max*165;return '<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+(205-y)+'" rx="4" fill="#2876b5"><title>'+safe(r.period)+' '+euro(r.fields.net)+'</title></rect><text x="'+(x+bw/2)+'" y="225" text-anchor="middle" font-size="12">'+safe(MONTHS[(r.month||1)-1].slice(0,3))+'</text>'}).join('');$('chart').innerHTML='<svg role="img" aria-label="Grafico stipendi netti" viewBox="0 0 '+w+' '+h+'"><line x1="45" y1="205" x2="745" y2="205" stroke="#9eafbc"/>'+bars+'</svg>'}
+function renderChart(rs){const valid=rs.filter(r=>Number.isFinite(r.fields.net));if(!valid.length){$('chart').innerHTML='<p class="muted">Carica cedolini per visualizzare il grafico.</p>';return}const max=Math.max(...valid.map(r=>r.fields.net),0),min=Math.min(...valid.map(r=>r.fields.net),0),span=max-min||1,w=760,h=250,y=v=>20+(max-v)*185/span,zero=y(0),bw=Math.min(43,600/valid.length),step=670/valid.length;const bars=valid.map((r,i)=>{const x=60+i*step,yy=y(r.fields.net);return '<rect x="'+x+'" y="'+Math.min(yy,zero)+'" width="'+bw+'" height="'+Math.abs(zero-yy)+'" rx="4" fill="'+(r.fields.net<0?'#d36b81':'#46a8d1')+'"><title>'+safe(r.period)+' '+euro(r.fields.net)+'</title></rect><text x="'+(x+bw/2)+'" y="225" text-anchor="middle" fill="#b9dbe5" font-size="12">'+safe(MONTHS[(r.month||1)-1].slice(0,3))+'</text>'}).join('');$('chart').innerHTML='<svg role="img" aria-label="Grafico stipendi netti" viewBox="0 0 '+w+' '+h+'"><line x1="45" y1="'+zero+'" x2="745" y2="'+zero+'" stroke="#9eafbc"/>'+bars+'</svg>'}
 async function pdfText(file){const pdfjs=await import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';let pdf=await pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise,out=[];for(let p=1;p<=pdf.numPages;p++){let page=await pdf.getPage(p),items=(await page.getTextContent()).items,lines=new Map();for(let it of items){if(!it.str?.trim())continue;let y=Math.round(it.transform[5]/2)*2;if(!lines.has(y))lines.set(y,[]);lines.get(y).push(it)}out.push([...lines.entries()].sort((a,b)=>b[0]-a[0]).map(([_,arr])=>arr.sort((a,b)=>a.transform[4]-b.transform[4]).map(x=>x.str).join(' ')).join('\n'))}return out.join('\n')}
 $('analyze').onclick=async()=>{let files=[...$('files').files];if(!files.length){$('status').textContent='Seleziona almeno un PDF.';return}let ok=0,errors=[];$('analyze').disabled=true;for(let f of files){try{$('status').textContent='Analisi '+(ok+errors.length+1)+'/'+files.length+': '+f.name;let text=await pdfText(f);if(text.trim().length<80)throw Error('PDF senza testo selezionabile (OCR necessario)');let r=parsePayslip(text,f.name);await put(r);ok++}catch(e){errors.push(f.name+': '+e.message)}}$('analyze').disabled=false;await load();$('status').textContent='Importati '+ok+' PDF.'+(errors.length?'\nProblemi:\n'+errors.join('\n'):'')};
 $('archiveList').onclick=async e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.edit)openEditor(b.dataset.edit);if(b.dataset.delete&&confirm('Eliminare questo cedolino dall’archivio locale?')){await del(b.dataset.delete);await load()}};
@@ -278,10 +321,10 @@ function openEditor(id){selected=records.find(r=>r.id===id);if(!selected)return;
 $('saveEdit').onclick=async()=>{if(!selected)return;for(let k of Object.keys(LABELS))selected.fields[k]=parseNum($('field-'+k).value);selected.manual=true;selected.updatedAt=new Date().toISOString();await put(selected);selected=null;$('editor').classList.add('hidden');await load()};
 $('cancelEdit').onclick=()=>{$('editor').classList.add('hidden');selected=null};
 function download(name,data,type){let url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
-$('exportJson').onclick=()=>download('bustapaga-control-backup.json',JSON.stringify({app:'BustaPaga Control',version:3,records,days,controlStates},null,2),'application/json');
+$('exportJson').onclick=()=>download('bustapaga-control-backup.json',JSON.stringify(backupPayload(),null,2),'application/json');
 $('exportCsv').onclick=()=>{let headers=['Periodo','File',...Object.values(LABELS)],rows=records.map(r=>[r.period,r.filename,...Object.keys(LABELS).map(k=>r.fields[k])]);let csv=[headers,...rows].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');download('bustapaga-control.csv','\ufeff'+csv,'text/csv;charset=utf-8')};
-$('restoreBtn').onclick=async()=>{let f=$('restore').files[0];if(!f)return alert('Seleziona un backup JSON.');try{let data=await decodeBackup(f);if(data.app!=='BustaPaga Control'||!Array.isArray(data.records))throw Error('Formato non riconosciuto');if(!confirm('Importare '+data.records.length+' cedolini? I mesi già presenti verranno sostituiti.'))return;for(let r of data.records){if(!r.id||!r.fields||typeof r.fields!=='object')continue;await put(r)}if(data.controlStates&&typeof data.controlStates==='object'&&!Array.isArray(data.controlStates)){for(const [k,v] of Object.entries(data.controlStates)){if(['open','reviewing','resolved'].includes(v))controlStates[k]=v}try{localStorage.setItem(CONTROL_STATES_KEY,JSON.stringify(controlStates))}catch(e){}}if(Array.isArray(data.days))for(let d of data.days){if(/^\d{4}-\d{2}-\d{2}$/.test(d.date)&&['sick','vacation','rol'].includes(d.type))await dbAction('readwrite',s=>s.put(d),DAYSTORE)}await load();alert('Ripristino completato')}catch(e){alert('Backup non valido: '+e.message)}};
-$('clear').onclick=async()=>{if(confirm('Cancellare DEFINITIVAMENTE tutti i cedolini archiviati in questo browser?')){controlStates={};try{localStorage.removeItem(CONTROL_STATES_KEY)}catch(e){}await clearDB();await dbAction('readwrite',s=>s.clear(),DAYSTORE);await load()}};
+$('restoreBtn').onclick=async()=>{let f=$('restore').files[0];if(!f)return alert('Seleziona un backup JSON.');try{let data=await decodeBackup(f);if(data.app!=='BustaPaga Control'||!Array.isArray(data.records))throw Error('Formato non riconosciuto');if(!confirm('Importare '+data.records.length+' cedolini? I mesi già presenti verranno sostituiti. Se presente, verrà ripristinato anche il piano di risparmio, unendo il registro per identificativo.'))return;for(let r of data.records){if(!r.id||!r.fields||typeof r.fields!=='object')continue;await put(r)}if(data.controlStates&&typeof data.controlStates==='object'&&!Array.isArray(data.controlStates)){for(const [k,v] of Object.entries(data.controlStates)){if(['open','reviewing','resolved'].includes(v))controlStates[k]=v}try{localStorage.setItem(CONTROL_STATES_KEY,JSON.stringify(controlStates))}catch(e){}}if(Array.isArray(data.days))for(let d of data.days){if(/^\d{4}-\d{2}-\d{2}$/.test(d.date)&&['sick','vacation','rol'].includes(d.type))await dbAction('readwrite',s=>s.put(d),DAYSTORE)}if(data.savings)restoreSavings(data.savings);await load();alert('Ripristino completato')}catch(e){alert('Backup non valido: '+e.message)}};
+$('clear').onclick=async()=>{if(confirm('Cancellare DEFINITIVAMENTE cedolini, giornate, stati dei controlli, impostazioni e registro del risparmio in questo browser?')){controlStates={};try{localStorage.removeItem(CONTROL_STATES_KEY);localStorage.removeItem(SAVINGS_KEY);savings=savingsDefault()}catch(e){}await clearDB();await dbAction('readwrite',s=>s.clear(),DAYSTORE);await load()}};
 $('print').onclick=()=>{const rs=yearRecords(),y=$('year').value;if(!rs.length){alert('Carica almeno un cedolino.');return}const cols=['period','net','gross','deductions','holidayPrev','holidayIndividual'];const table='<table><thead><tr><th>Mese</th><th>Netto</th><th>Competenze</th><th>Trattenute</th><th>Ferie residue</th></tr></thead><tbody>'+rs.map(r=>{let f=r.fields,hol=Number.isFinite(f.holidayPrev)&&Number.isFinite(f.holidayIndividual)?fmt(f.holidayPrev+f.holidayIndividual):'—';return '<tr><td>'+safe(r.period)+'</td><td>'+euro(f.net)+'</td><td>'+euro(f.gross)+'</td><td>'+euro(f.deductions)+'</td><td>'+hol+'</td></tr>'}).join('')+'</tbody></table>';const valid=rs.filter(r=>Number.isFinite(r.fields.net)),sum=valid.reduce((a,r)=>a+r.fields.net,0);const issues=rs.flatMap(r=>evaluate(r).filter(x=>x.level!=='ok').map(x=>'<li>'+safe(r.period)+': '+safe(x.msg)+'</li>')).join('');$('reportPrint').innerHTML='<h1>BustaPaga Control — Rapporto '+safe(y)+'</h1><p>Generato localmente il '+new Date().toLocaleDateString('it-IT')+'. Cedolini: '+rs.length+'. Totale netti disponibili: '+euro(sum)+'.</p>'+table+'<h2>Controlli da approfondire</h2>'+(issues?'<ul>'+issues+'</ul>':'<p>Nessuna segnalazione dai controlli disponibili.</p>')+'<p>Documento informativo: non certifica la correttezza contrattuale, fiscale o previdenziale. Verificare sempre i cedolini originali.</p>';document.body.classList.add('print-report');setTimeout(()=>window.print(),80)};
 window.addEventListener('afterprint',()=>document.body.classList.remove('print-report'));
 $('absenceCsv').onclick=()=>{const types={sickCarency:'Carenza malattia',sickInps:'Indennità INPS',sickLost:'Ore perse per malattia',sickIntegration:'Integrazione malattia',sickPenalty:'Malattia penalizzata',vacation:'Ferie fruite',rol:'PAR/ROL fruiti'},rows=[['Mese di riferimento','Tipo','Quantità','Unità','Data nel cedolino','Cedolino di origine']];for(const r of records)for(const e of absenceEntries(r)){if(!types[e.type])continue;rows.push([String(e.refYear)+'-'+String(e.refMonth).padStart(2,'0'),types[e.type],e.value,e.unit,e.range||'',r.period])}const csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');download('bustapaga-assenze.csv','\ufeff'+csv,'text/csv;charset=utf-8')};
@@ -312,7 +355,7 @@ const enc=new TextEncoder(),dec=new TextDecoder();
 function b64(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.slice(i,i+8192));return btoa(s)}
 function unb64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
 async function deriveKey(password,salt){const base=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
-$('encryptedBackup').onclick=async()=>{try{if(!crypto.subtle)throw Error('Apri l’app con HTTPS');let password=prompt('Scegli una password per cifrare il backup (almeno 12 caratteri).');if(password===null)return;if(password.length<12)throw Error('La password deve avere almeno 12 caratteri');let confirmPassword=prompt('Ripeti la password');if(password!==confirmPassword)throw Error('Le password non coincidono');const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await deriveKey(password,salt),payload=enc.encode(JSON.stringify({app:'BustaPaga Control',version:3,records,days})),cipher=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,payload));download('bustapaga-control-backup-cifrato.bpc',JSON.stringify({format:'BPC-ENC-1',salt:b64(salt),iv:b64(iv),ciphertext:b64(cipher)}),'application/octet-stream');password='';confirmPassword=''}catch(e){alert('Backup non creato: '+e.message)}};
+$('encryptedBackup').onclick=async()=>{try{if(!crypto.subtle)throw Error('Apri l’app con HTTPS');let password=prompt('Scegli una password per cifrare il backup (almeno 12 caratteri).');if(password===null)return;if(password.length<12)throw Error('La password deve avere almeno 12 caratteri');let confirmPassword=prompt('Ripeti la password');if(password!==confirmPassword)throw Error('Le password non coincidono');const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await deriveKey(password,salt),payload=enc.encode(JSON.stringify(backupPayload())),cipher=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,payload));download('bustapaga-control-backup-cifrato.bpc',JSON.stringify({format:'BPC-ENC-1',salt:b64(salt),iv:b64(iv),ciphertext:b64(cipher)}),'application/octet-stream');password='';confirmPassword=''}catch(e){alert('Backup non creato: '+e.message)}};
 async function decodeBackup(file){const obj=JSON.parse(await file.text());if(obj.format!=='BPC-ENC-1')return obj;const password=prompt('Password del backup cifrato');if(password===null)throw Error('Operazione annullata');const key=await deriveKey(password,unb64(obj.salt));const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(obj.iv)},key,unb64(obj.ciphertext));return JSON.parse(dec.decode(plain))}
 
 
@@ -394,11 +437,162 @@ $('controlReset').onclick=()=>{['controlMonth','controlArea','controlSeverity','
 $('controlResults').addEventListener('change',e=>{const el=e.target;if(!el.matches('[data-control-state]'))return;controlStates[el.dataset.controlState]=el.value;try{localStorage.setItem(CONTROL_STATES_KEY,JSON.stringify(controlStates))}catch(err){alert('Impossibile salvare lo stato: memoria del browser non disponibile.')}renderControlResults()});
 $('controlCsv').onclick=()=>{const rows=[['Cedolino','Area','Esito','Titolo','Valori','Metodo','Stato'],...filteredControls().map(c=>[c.period,controlAreas[c.area],controlOutcomes[c.outcome],c.title,c.evidence,c.method,controlWorkflowNames[controlState(c)]])];const csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');download('bustapaga-controlli-'+$('year').value+'.csv','\ufeff'+csv,'text/csv;charset=utf-8')};
 
+$('qualityShortcut').onclick=()=>{$('qualityCard').open=true;$('qualityCard').scrollIntoView({behavior:'smooth'})};
 function openTab(name){const b=document.querySelector('[data-tab="'+name+'"]');if(b){b.click();window.scrollTo({top:0,behavior:'smooth'})}}
 $('welcomeImport').onclick=()=>openTab('import');
 $('welcomeRestore').onclick=()=>{openTab('settings');$('restore').scrollIntoView({behavior:'smooth',block:'center'})};
 $('missingImport').onclick=()=>openTab('import');
 const drop=$('drop');drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag')};drop.ondragleave=()=>drop.classList.remove('drag');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');$('files').files=e.dataTransfer.files};
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js?v=3.1.1',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});
-load().catch(e=>{$('status').textContent='Archivio locale non disponibile: '+e.message});
+// Piano di risparmio: importi archiviati in centesimi, nessuna integrazione bancaria.
+const SAVINGS_KEY='bpc-savings-v32';
+const savingsDefault=()=>({version:1,settings:{enabled:true,percent:10,dueDay:15,goal:0,destination:'Libretto di risparmio'},exclusions:{},payments:[]});
+const monthKey=(y,m)=>String(y)+'-'+String(m).padStart(2,'0');
+const validMonth=k=>typeof k==='string'&&/^20\d{2}-(0[1-9]|1[0-2])$/.test(k);
+const localDate=()=>{const d=new Date();return monthKey(d.getFullYear(),d.getMonth()+1)+'-'+String(d.getDate()).padStart(2,'0')};
+const validDate=d=>typeof d==='string'&&/^20\d{2}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d;
+const validCents=v=>Number.isSafeInteger(v)&&v>=0&&v<=1e10;
+const cents=v=>Math.round((v+Number.EPSILON)*100);
+const moneyC=v=>v===null?'—':euro(v/100);
+function normalizeSavings(raw){
+ const s=savingsDefault(),f=raw?.settings;
+ if(f&&typeof f==='object'){
+  if(typeof f.enabled==='boolean')s.settings.enabled=f.enabled;
+  if(Number.isFinite(f.percent)&&f.percent>=0&&f.percent<=100)s.settings.percent=Math.round(f.percent*100)/100;
+  if(Number.isInteger(f.dueDay)&&f.dueDay>=1&&f.dueDay<=31)s.settings.dueDay=f.dueDay;
+  if(validCents(f.goal))s.settings.goal=f.goal;
+  if(typeof f.destination==='string')s.settings.destination=f.destination.trim().slice(0,60)||s.settings.destination;
+ }
+ if(raw?.exclusions&&typeof raw.exclusions==='object')for(const [k,v] of Object.entries(raw.exclusions))if(validMonth(k)&&validCents(v))s.exclusions[k]=v;
+ const seen=new Set();
+ if(Array.isArray(raw?.payments))for(const p of raw.payments){
+  if(!p||typeof p.id!=='string'||!/^[-a-zA-Z0-9_]{1,100}$/.test(p.id)||seen.has(p.id)||!validMonth(p.month)||!validDate(p.date)||!validCents(p.amount)||p.amount===0)continue;
+  seen.add(p.id);s.payments.push({id:p.id,month:p.month,date:p.date,amount:p.amount,note:typeof p.note==='string'?p.note.slice(0,100):''});
+ }
+ return s;
+}
+let savings=savingsDefault(),savingsStorageError=false;
+try{savings=normalizeSavings(JSON.parse(localStorage.getItem(SAVINGS_KEY)||'null'))}catch(e){savingsStorageError=true}
+function persistSavings(next){
+ try{localStorage.setItem(SAVINGS_KEY,JSON.stringify(next));savings=next;savingsStorageError=false;return true}
+ catch(e){alert('Impossibile salvare il piano nel browser. Nessuna modifica applicata. Controlla lo spazio disponibile.');return false}
+}
+function restoreSavings(raw){
+ if(!raw||typeof raw!=='object')return;
+ const incoming=normalizeSavings(raw);
+ const merged={version:1,settings:incoming.settings,exclusions:{...savings.exclusions,...incoming.exclusions},payments:[...new Map([...savings.payments,...incoming.payments].map(p=>[p.id,p])).values()]};
+ if(!persistSavings(merged))throw Error('Impossibile ripristinare il piano di risparmio');
+}
+function savingsRows(year,source=records,state=savings,today=localDate()){
+ const f=state.settings;
+ return Array.from({length:12},(_,i)=>{
+  const month=monthKey(year,i+1),matches=source.filter(r=>Number(r.year)===year&&Number(r.month)===i+1),r=matches.length===1?matches[0]:null;
+  const rawNet=r?.fields?.net,net=Number.isFinite(rawNet)&&Math.abs(rawNet)<=1e8?cents(rawNet):null;
+  const excluded=state.exclusions[month]||0,invalid=net!==null&&excluded>Math.max(net,0),base=net===null||invalid?null:Math.max(0,net-excluded);
+  const target=f.enabled&&base!==null?Math.round(base*Math.round(f.percent*100)/10000):null;
+  const paid=state.payments.filter(p=>p.month===month).reduce((a,p)=>a+p.amount,0);
+  const remaining=target===null?null:Math.max(0,target-paid);
+  const due=month+'-'+String(Math.min(f.dueDay,new Date(year,i+1,0).getDate())).padStart(2,'0');
+  let status='missing',label=matches.length>1?'Cedolini multipli':invalid?'Verifica esclusione':!f.enabled?'Piano sospeso':net===null?(matches.length?'Netto da verificare':'Cedolino assente'):'Non calcolabile';
+  if(target!==null){
+   if(target===0){status='done';label=paid?'Versato oltre quota':'Nessuna quota'}
+   else if(paid>=target){status='done';label=paid>target?'Oltre quota':'Completato'}
+   else if(paid){status='partial';label=due<today?'Parziale · scaduto':'Parziale'}
+   else if(due<today){status='late';label='Da versare · scaduto'}
+   else{status='due';label=due===today?'Previsto oggi':'Da versare'}
+  }
+  return {month,index:i,net,excluded,base,target,paid,remaining,due,status,label};
+ });
+}
+const savingsTotal=(rows,field)=>rows.reduce((s,r)=>s+(r[field]??0),0);
+const formatDate=d=>d.split('-').reverse().join('/');
+function renderSaveChart(id,rows,cumulative){
+ let t=0,p=0;const points=rows.map(r=>{t+=r.target??0;p+=r.paid;return {...r,planned:cumulative?t:r.target,actual:cumulative?p:r.paid}});
+ const max=Math.max(1,...points.flatMap(r=>[r.planned??0,r.actual]));
+ $(id).innerHTML='<p class="small muted">Scala: 0 – '+moneyC(max)+'</p><div class="save-plot">'+points.map(r=>'<div class="save-column" title="'+safe(MONTHS[r.index]+': previsto '+moneyC(r.planned)+', versato '+moneyC(r.actual))+'"><div class="save-bars" role="img" aria-label="'+safe(MONTHS[r.index]+': previsto '+moneyC(r.planned)+', versato '+moneyC(r.actual))+'"><div class="save-bar '+(r.planned===null?'missing':'')+'" style="height:'+((r.planned??0)/max*100)+'%"></div><div class="save-bar paid" style="height:'+(r.actual/max*100)+'%"></div></div><small>'+MONTHS[r.index].slice(0,3)+'</small></div>').join('')+'</div>';
+}
+let editingPayment=null,editingExclusion=null,paymentYear=null;
+function resetPaymentForm(year){
+ editingPayment=null;paymentYear=year;
+ $('savePaymentMonth').innerHTML=MONTHS.map((m,i)=>'<option value="'+monthKey(year,i+1)+'">'+m+' '+year+'</option>').join('');
+ const today=localDate();$('savePaymentMonth').value=+today.slice(0,4)===year?today.slice(0,7):monthKey(year,1);
+ $('savePaymentAmount').value='';$('savePaymentDate').value=today;$('savePaymentDate').max=today;$('savePaymentNote').value='';
+ $('savePaymentTitle').textContent='Registra un versamento';$('savePaymentSubmit').textContent='Registra versamento';$('savePaymentCancel').classList.add('hidden');
+}
+function renderSavings(){
+ const year=+$('year').value,f=savings.settings,rows=savingsRows(year);
+ if(paymentYear!==year){resetPaymentForm(year);$('saveExclusionEditor').classList.add('hidden');editingExclusion=null}
+ $('saveYearLabel').textContent=year;$('saveRate').textContent=f.enabled?fmt(f.percent)+'%':'Sospeso';$('saveRate').nextElementSibling.textContent=f.enabled?'del netto':'calcolo disattivato';
+ const planned=savingsTotal(rows,'target'),paid=savingsTotal(rows,'paid'),remaining=savingsTotal(rows,'remaining'),known=rows.filter(r=>r.target!==null),missing=12-known.length,available=known.reduce((a,r)=>a+r.net-r.target,0);
+ $('saveMetrics').innerHTML=[['Risparmio previsto',known.length?moneyC(planned):'—'],['Versamenti registrati',moneyC(paid)],['Ancora da versare',known.length?moneyC(remaining):'—'],['Netto dopo quota prevista',known.length?moneyC(available):'—']].map(([k,v])=>'<div class="metric">'+k+'<strong>'+v+'</strong></div>').join('');
+ $('saveQuickText').textContent=(f.enabled?fmt(f.percent)+'% del netto · '+(known.length?moneyC(planned)+' previsti':'Nessuna quota disponibile'):'Calcolo sospeso')+' · '+moneyC(paid)+' versati';
+ const goal=f.goal,progress=goal?Math.round(paid/goal*100):0;
+ $('saveGoalValue').textContent=goal?moneyC(paid)+' / '+moneyC(goal):moneyC(paid);
+ $('saveGoalProgress').setAttribute('aria-valuenow',String(Math.min(100,progress)));$('saveGoalProgress').firstElementChild.style.width=Math.min(100,progress)+'%';
+ $('saveGoalText').textContent=goal?(progress+'% raggiunto · '+(paid>=goal?'Obiettivo raggiunto':moneyC(goal-paid)+' ancora da accantonare')):'Imposta un obiettivo annuale in Impostazioni del piano.';
+ const overdue=rows.filter(r=>r.remaining>0&&r.due<localDate()),next=rows.find(r=>r.remaining>0&&r.due>=localDate());
+ $('saveReminder').textContent=(f.enabled?(overdue.length?overdue.length+' mensilità da completare ('+moneyC(savingsTotal(overdue,'remaining'))+'). ': '')+(next?'Prossimo promemoria: '+formatDate(next.due)+' · '+moneyC(next.remaining)+'.':!overdue.length?'Nessun versamento in programma sui cedolini disponibili.':''):'Calcolo automatico sospeso. I versamenti già registrati restano nel registro.')+' Destinazione: '+f.destination+'.'+(missing&&f.enabled?' Quota disponibile per '+known.length+' mesi su 12.':'');
+ $('saveEnabled').checked=f.enabled;$('savePercent').value=f.percent;$('saveDueDay').value=f.dueDay;$('saveGoal').value=f.goal/100;$('saveDestination').value=f.destination;
+ if(savingsStorageError)$('saveNotice').textContent='Impossibile leggere il piano salvato in questo browser. Verifica la memoria locale prima di modificare i dati.';
+ renderSaveChart('saveChartMonthly',rows,false);renderSaveChart('saveChartCumulative',rows,true);
+ renderSavingsMonths(rows);
+ const entries=savings.payments.filter(p=>p.month.startsWith(year+'-')).sort((a,b)=>b.date.localeCompare(a.date)||b.month.localeCompare(a.month));
+ $('saveHistory').innerHTML=entries.length?'<table><thead><tr><th>Data</th><th>Mese</th><th>Importo</th><th>Nota</th><th>Azioni</th></tr></thead><tbody>'+entries.map(p=>'<tr><td>'+formatDate(p.date)+'</td><td>'+MONTHS[+p.month.slice(5)-1]+'</td><td class="ok">'+moneyC(p.amount)+'</td><td>'+safe(p.note||'—')+'</td><td><button class="secondary" data-save-edit="'+safe(p.id)+'">Modifica</button> <button class="danger" data-save-delete="'+safe(p.id)+'">Elimina</button></td></tr>').join('')+'</tbody></table>':'<p class="muted">Nessun versamento registrato per questo anno.</p>';
+}
+function renderSavingsMonths(rows=savingsRows(+$('year').value)){
+ const filter=$('saveFilter').value,visible=rows.filter(r=>filter==='all'||(filter==='due'?r.remaining>0:r.status===filter));
+ $('saveMonths').innerHTML=visible.length?visible.map(r=>'<article class="save-month"><header><h3>'+MONTHS[r.index]+'</h3><span class="save-status '+r.status+'">'+r.label+'</span></header><div class="save-month-values"><div><small>Netto</small><strong>'+moneyC(r.net)+'</strong></div><div><small>Quota prevista</small><strong>'+moneyC(r.target)+'</strong></div><div><small>Versato</small><strong class="paid">'+moneyC(r.paid)+'</strong></div></div><p class="muted">'+(r.target!==null?'Residuo: '+moneyC(r.remaining)+' · giorno '+formatDate(r.due):'Nessuna quota automatica disponibile')+'</p>'+(r.excluded?'<p class="muted">Netto escluso: '+moneyC(r.excluded)+'</p>':'')+'<div class="actions"><button type="button" data-save-pay="'+r.month+'">'+(r.remaining>0?'Registra quota':'Registra versamento')+'</button><button type="button" class="secondary" data-save-exclude="'+r.month+'">Escludi netto</button></div></article>').join(''):'<p class="muted">Nessun mese corrisponde al filtro selezionato.</p>';
+}
+function saveNotice(msg){$('saveNotice').textContent=msg;$('saveNotice').className='small ok'}
+$('saveQuick').onclick=()=>openTab('savings');
+$('saveFilter').onchange=()=>renderSavingsMonths();
+$('saveSettingsForm').onsubmit=e=>{
+ e.preventDefault();const percent=$('savePercent').valueAsNumber,dueDay=$('saveDueDay').valueAsNumber,goal=cents($('saveGoal').valueAsNumber);
+ if(!Number.isFinite(percent)||percent<0||percent>100||!Number.isInteger(dueDay)||dueDay<1||dueDay>31||!validCents(goal))return;
+ const next={...savings,settings:{enabled:$('saveEnabled').checked,percent:Math.round(percent*100)/100,dueDay,goal,destination:$('saveDestination').value.trim().slice(0,60)||'Libretto di risparmio'}};
+ if(persistSavings(next)){renderSavings();$('saveSettings').open=false;saveNotice('Impostazioni salvate. Quote aggiornate.')}
+};
+$('saveMonths').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.savePay){
+  const r=savingsRows(+$('year').value).find(r=>r.month===b.dataset.savePay);if(!r)return;
+  resetPaymentForm(+$('year').value);$('savePaymentMonth').value=r.month;$('savePaymentAmount').value=r.remaining>0?(r.remaining/100).toFixed(2):'';$('savePaymentCard').scrollIntoView({behavior:'smooth'});$('savePaymentAmount').focus({preventScroll:true});
+ }
+ if(b.dataset.saveExclude){
+  editingExclusion=b.dataset.saveExclude;const r=savingsRows(+$('year').value).find(r=>r.month===editingExclusion);
+  $('saveExclusionLabel').textContent=MONTHS[r.index]+' '+$('year').value+' · Netto: '+moneyC(r.net);
+  $('saveExclusion').value=r.excluded/100;$('saveExclusionEditor').classList.remove('hidden');$('saveExclusionEditor').scrollIntoView({behavior:'smooth'});
+ }
+};
+$('saveExclusionCancel').onclick=()=>{$('saveExclusionEditor').classList.add('hidden');editingExclusion=null};
+$('saveExclusionForm').onsubmit=e=>{
+ e.preventDefault();if(!validMonth(editingExclusion))return;
+ const v=cents($('saveExclusion').valueAsNumber),r=savingsRows(+$('year').value).find(x=>x.month===editingExclusion);
+ if(!validCents(v)||!r)return;
+ if(v>0&&(r.net===null||v>Math.max(0,r.net)))return alert('L’esclusione deve essere minore o uguale al netto del cedolino disponibile.');
+ const next={...savings,exclusions:{...savings.exclusions,[editingExclusion]:v}};
+ if(persistSavings(next)){$('saveExclusionCancel').click();renderSavings();saveNotice('Esclusione salvata. Quota aggiornata.')}
+};
+$('savePaymentForm').onsubmit=e=>{
+ e.preventDefault();const month=$('savePaymentMonth').value,amount=cents($('savePaymentAmount').valueAsNumber),date=$('savePaymentDate').value,note=$('savePaymentNote').value.trim();
+ if(!validMonth(month)||!validCents(amount)||amount===0||!validDate(date)||date>localDate())return alert('Controlla importo, mese e data effettiva del versamento.');
+ const id=editingPayment||(globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2));
+ const entry={id,month,amount,date,note},next={...savings,payments:[...savings.payments.filter(p=>p.id!==id),entry]};
+ if(persistSavings(next)){resetPaymentForm(+$('year').value);renderSavings();saveNotice('Versamento registrato nel dispositivo.')}
+};
+$('savePaymentCancel').onclick=()=>resetPaymentForm(+$('year').value);
+$('saveHistory').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;const p=savings.payments.find(p=>p.id===(b.dataset.saveEdit||b.dataset.saveDelete));if(!p)return;
+ if(b.dataset.saveEdit){editingPayment=p.id;$('savePaymentMonth').value=p.month;$('savePaymentAmount').value=p.amount/100;$('savePaymentDate').value=p.date;$('savePaymentNote').value=p.note;$('savePaymentTitle').textContent='Modifica versamento';$('savePaymentSubmit').textContent='Salva modifica';$('savePaymentCancel').classList.remove('hidden');$('savePaymentCard').scrollIntoView({behavior:'smooth'});}
+ if(b.dataset.saveDelete&&confirm('Eliminare questa registrazione dal libretto virtuale? Il trasferimento bancario non verrà modificato.')){if(persistSavings({...savings,payments:savings.payments.filter(x=>x.id!==p.id)})){if(editingPayment===p.id)resetPaymentForm(+$('year').value);renderSavings();saveNotice('Registrazione eliminata.');}}
+};
+$('saveExport').onclick=()=>{
+ const y=+$('year').value,rows=savingsRows(y),currency=v=>v===null?'':(v/100).toFixed(2).replace('.',',');
+ const data=[['Piano mensile','Netto EUR','Esclusione EUR','Quota EUR','Versato EUR','Residuo EUR','Data prevista','Stato'],...rows.map(r=>[r.month,currency(r.net),currency(r.excluded),currency(r.target),currency(r.paid),currency(r.remaining),r.due,r.label]),[],['Registro versamenti','Mese di competenza','Data effettiva','Importo EUR','Nota'],...savings.payments.filter(p=>p.month.startsWith(y+'-')).map(p=>['Versamento',p.month,p.date,currency(p.amount),/^[\s]*[=+@-]/.test(p.note)?"'"+p.note:p.note])];
+ download('bustapaga-risparmio-'+y+'.csv','\ufeff'+data.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n'),'text/csv;charset=utf-8');
+};
+window.addEventListener('storage',e=>{if(e.key===SAVINGS_KEY){try{savings=normalizeSavings(JSON.parse(e.newValue||'null'));render()}catch(err){}}});
+function backupPayload(){return {app:'BustaPaga Control',version:3,records,days,controlStates,savings}}
+
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js?v=3.2',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});
+load().catch(e=>{$('status').textContent='Archivio locale non disponibile: '+e.message;const message=document.createElement('p');message.className='card bad';message.setAttribute('role','alert');message.textContent='Impossibile caricare l’archivio locale: '+e.message;document.querySelector('.year-bar').after(message)});
 </script></body></html>
