@@ -204,3 +204,5 @@ const backup40=result('backupPayload()');context.__backup40=backup40;
 run('restoreSavings(__backup40.savings);restoreSavings(__legacy)');assert.equal(run('savings.banking.orders.length'),1);assert.equal(run('savings.banking.orders[0].stage'),'credited');assert.equal(run('savings.banking.vault.format'),'BPC-BEN-1');
 assert.doesNotMatch(JSON.stringify(backup40),/IT60X0542811101000000123456|TESTREF400123/);
 console.log('PASS 4.0: encrypted local beneficiary, IBAN checksum, conservative sent/credited receipt parser, local order lock, exact-once ledger reconciliation, migration and backup preservation.');
+
+assert.equal(result("bank40ParseReceipt('Bonifico ricevuto sul Libretto Smart. Importo: 230,00. Data 27/12/2026','poste')").amount,23000);

@@ -588,7 +588,7 @@ async function bank40Decrypt(v,password){
 // Parse only explicitly labelled amounts. Ambiguous values require correction, not a guess.
 function bank40ParseReceipt(text,source){
  const t=String(text||'').slice(0,30000).replace(/\u00a0/g,' '),lower=t.toLowerCase();
- const vals=[...t.matchAll(/\bimporto(?:\s+(?:del\s+bonifico|bonifico|accreditato|addebitato|trasferito|operazione))?\s*(?:[:=]|EUR|€)?\s*(?:EUR\s*|€\s*)?([0-9]+(?:[ .][0-9]{3})*(?:[,.][0-9]{2})?)(?![\d,.])/gi)].map(m=>{let v=m[1].replace(/\s/g,'');if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');return cents(Number(v))}).filter(v=>validCents(v)&&v>0);
+ const vals=[...t.matchAll(/\bimporto(?:\s+(?:del\s+bonifico|bonifico|accreditato|addebitato|trasferito|operazione))?\s*(?:[:=]|EUR|€)?\s*(?:EUR\s*|€\s*)?([0-9]+(?:[ .][0-9]{3})*(?:[,.][0-9]{2})?)(?!\d)(?![,.]\d)/gi)].map(m=>{let v=m[1].replace(/\s/g,'');if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');return cents(Number(v))}).filter(v=>validCents(v)&&v>0);
  const unique=[...new Set(vals)],dates=[];
  for(const m of t.matchAll(/\b(\d{2})[\/.\-](\d{2})[\/.\-](20\d{2})\b|\b(20\d{2})-(\d{2})-(\d{2})\b/g)){const d=m[1]?m[3]+'-'+m[2]+'-'+m[1]:m[4]+'-'+m[5]+'-'+m[6];if(validDate(d))dates.push(d)}
  const ds=[...new Set(dates)],ref=t.match(/\b(?:TRN|CRO)\s*[:=]?\s*([A-Z0-9]{8,40})\b/i)?.[1]?.toUpperCase()||'';

@@ -9,7 +9,7 @@ final class BankNoticeParser {
     static final String FINECO="com.fineco.it", POSTE="com.posteitaliane.spim";
     private static final Pattern AUTH=Pattern.compile("\\b(otp|pin|password|mobile code|codice(?: di)? (?:sicurezza|autorizzazione|accesso|verifica|dispositivo)|autentica|autenticazione|accesso)\\b", Pattern.CASE_INSENSITIVE|Pattern.UNICODE_CASE);
     private static final Pattern NEG=Pattern.compile("\\b(annullat[oa]|rifiutat[oa]|respint[oa]|stornat[oa]|non\\s+(?:eseguit[oa]|accreditat[oa]|addebitat[oa])|in lavorazione|da autorizzare|programmato|richiesta)\\b", Pattern.CASE_INSENSITIVE);
-    private static final Pattern AMOUNT=Pattern.compile("\\bimporto(?:\\s+(?:del bonifico|bonifico|accreditato|addebitato))?\\s*[:=]?\\s*(?:EUR\\s*|€\\s*)?([0-9]+(?:[ .][0-9]{3})*(?:[,.][0-9]{2})?)(?![\\d,.])",Pattern.CASE_INSENSITIVE);
+    private static final Pattern AMOUNT=Pattern.compile("\\bimporto(?:\\s+(?:del bonifico|bonifico|accreditato|addebitato))?\\s*[:=]?\\s*(?:EUR\\s*|€\\s*)?([0-9]+(?:[ .][0-9]{3})*(?:[,.][0-9]{2})?)(?!\\d)(?![,.]\\d)",Pattern.CASE_INSENSITIVE);
     private static final Pattern DATE=Pattern.compile("\\b(?:\\d{2}/\\d{2}/20\\d{2}|20\\d{2}-\\d{2}-\\d{2})\\b");
     private static final Pattern CAUSE=Pattern.compile("\\bBPC-[A-Z0-9]{4,8}\\b",Pattern.CASE_INSENSITIVE);
     static String source(String pkg){return FINECO.equals(pkg)?"fineco":POSTE.equals(pkg)?"poste":null;}
