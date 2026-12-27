@@ -84,8 +84,15 @@ input,select,textarea{background:#0b2944;border-color:#45708a;color:#f0fbff;min-
 .save-privacy{border-color:#438084}.save-poste-card a.button,#saveGuideCard a.button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#1b3c58;color:#e5f7fb}
 #saveHistory table{min-width:700px}
 @media(max-width:720px){.save-bank-flow{gap:7px;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr)}.save-bank-flow>div{padding:12px}.save-guide-info{gap:6px}.save-guide-info>div{padding:10px 7px}.save-copy-row input{font-size:18px}.save-copy-row button{padding:12px 10px;white-space:nowrap}.save-poste-card .actions a,.save-poste-card .actions button,#saveGuideCard .actions a,#saveGuideCard .actions button{min-height:44px}}
+.bank40-card{border-color:#57dcd54f;background:linear-gradient(145deg,#102c45,#092036 62%)}
+.bank40-current{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.bank40-current>div,.bank40-order{background:#071d30;border:1px solid #65d6e329;border-radius:14px;padding:13px}
+.bank40-current small{color:#a7c7d7;display:block;font-size:12px}.bank40-current strong{display:block;color:#68e7de;font-size:clamp(16px,4vw,27px);margin-top:5px;overflow-wrap:anywhere}
+.bank40-order{margin:14px 0}.bank40-order .save-guide-info{margin-top:8px}.bank40-vault{margin:12px 0}.bank40-card textarea{width:100%}.bank40-card #bank40UnlockPass{width:100%;max-width:330px}
+.bank40-row{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:12px 0;border-bottom:1px solid #62c6db20;flex-wrap:wrap}.bank40-row strong{display:block}.bank40-row p{margin:4px 0}.bank40-row .actions{margin:0}.bank40-badge{display:inline-block;border-radius:999px;background:#1a3c58;padding:5px 9px;font-size:12px;color:#e3f8ff}.bank40-badge.credited{background:#124d42;color:#b9ffdf}.bank40-badge.sent{background:#533d1a;color:#ffe4ad}
+@media(max-width:540px){.bank40-current{grid-template-columns:1fr 1fr}.bank40-current>div:first-child{grid-column:1/-1}.bank40-card .actions button{flex:1 1 140px}}
 </style></head>
-<body><header><div class="brand"><img src="icon-192.png" alt="" width="64" height="64"><div><h1>BustaPaga <span>Control</span></h1><p>Archivio privato, confronti e verifiche dei cedolini · Versione 3.3.1</p></div></div></header>
+<body><header><div class="brand"><img src="icon-192.png" alt="" width="64" height="64"><div><h1>BustaPaga <span>Control</span></h1><p>Archivio privato, confronti e verifiche dei cedolini · Versione 4.0</p></div></div></header>
 <main>
 <nav class="tabs" aria-label="Sezioni">
 <button data-tab="dashboard" class="active">Panoramica</button><button data-tab="savings">Risparmio</button><button data-tab="illness">Malattia</button><button data-tab="vacation">Ferie e permessi</button><button data-tab="calendar">Calendario</button><button data-tab="archive">Archivio</button><button data-tab="checks">Controlli</button><button data-tab="assistant">Assistente</button><button data-tab="import">Importa</button><button data-tab="settings">Dati e privacy</button>
@@ -136,13 +143,44 @@ input,select,textarea{background:#0b2944;border-color:#45708a;color:#f0fbff;min-
   <div class="actions"><a class="button secondary" href="https://it.finecobank.com/" target="_blank" rel="noopener noreferrer" data-save-bank>Apri Fineco</a><a class="button secondary" href="https://www.poste.it/" target="_blank" rel="noopener noreferrer">Verifica su Poste</a><button id="saveGuideRecord" type="button" class="secondary" disabled>Registra dopo verifica</button><button id="saveGuideRecurring" type="button" class="secondary hidden">Registra trasferimento ricevuto</button><button id="saveGuideSkip" type="button" class="secondary hidden">Nessun trasferimento ricorrente per il mese</button><button id="saveGuideUndo" type="button" class="secondary hidden">Annulla verifica di assenza</button></div>
   <p id="saveGuideNotice" class="small" role="status" aria-live="polite"></p>
 </div>
+<div class="card bank40-card" id="bank40Card">
+ <div class="save-section-head"><div><h2>Smart Banking</h2><p class="muted small">Prepara il bonifico, verifica l'esito e riconcilia l'accredito.</p></div><span class="save-mode-badge">Guidato · nessuna API bancaria</span></div>
+ <div class="bank40-current"><div><small>Cedolino più recente</small><strong id="bank40Month">—</strong></div><div><small>Netto del cedolino</small><strong id="bank40Net">—</strong></div><div><small>Quota residua</small><strong id="bank40Amount">—</strong></div></div>
+ <p id="bank40Status" class="save-bank-status" role="status"></p>
+ <div class="actions"><button type="button" id="bank40Latest">Usa ultimo cedolino</button><button type="button" id="bank40Prepare">Prepara bonifico per il mese selezionato</button></div>
+ <details class="bank40-vault"><summary>Beneficiario protetto</summary>
+  <p class="small muted">Configura le coordinate del tuo Libretto Smart una sola volta. Il salvataggio usa una password locale distinta da quella bancaria, con cifratura AES-GCM. Il controllo formale dell’IBAN non verifica l’intestatario; controllalo su Poste.</p>
+  <form id="bank40VaultForm" autocomplete="off"><div class="save-form"><div><label for="bank40Name">Intestatario</label><input id="bank40Name" maxlength="100" required autocomplete="off"></div><div><label for="bank40Iban">IBAN italiano del libretto</label><input id="bank40Iban" maxlength="36" required autocomplete="off" spellcheck="false"></div><div><label for="bank40Pass">Password locale (minimo 12 caratteri)</label><input id="bank40Pass" type="password" minlength="12" required autocomplete="new-password"></div><div><label for="bank40PassRepeat">Ripeti password</label><input id="bank40PassRepeat" type="password" minlength="12" required autocomplete="new-password"></div></div><button type="submit">Cifra e salva beneficiario</button></form>
+  <p id="bank40VaultStatus" class="small muted"></p><div class="actions"><button type="button" class="secondary" id="bank40DeleteVault">Rimuovi beneficiario salvato</button></div>
+ </details>
+ <div id="bank40OrderPanel" class="bank40-order hidden">
+  <h3 id="bank40OrderTitle">Disposizione locale</h3><div id="bank40OrderDetails" class="save-guide-info"></div><p id="bank40OrderMessage" class="small muted"></p>
+  <div class="actions"><button type="button" id="bank40CopyAmount">Copia importo</button><button type="button" id="bank40CopyCause" class="secondary">Copia causale</button><button type="button" id="bank40OpenBank" class="secondary">Apri banca ufficiale</button></div>
+  <div id="bank40UnlockPanel"><label for="bank40UnlockPass">Password locale per copiare i dati del beneficiario</label><input type="password" id="bank40UnlockPass" autocomplete="off"><div class="actions"><button type="button" id="bank40CopyName" class="secondary">Copia intestatario</button><button type="button" id="bank40CopyIban" class="secondary">Copia IBAN</button></div></div>
+  <div class="actions"><button type="button" id="bank40MarkSent" class="secondary">Segna come inviato</button><button type="button" id="bank40Cancel" class="danger">Chiudi ordine non eseguito</button></div>
+ </div>
+ <details id="bank40ReceiptBox"><summary>Importa ricevuta o notifica bancaria</summary>
+  <p class="small muted">Carica una contabile PDF con testo selezionabile oppure incolla il testo di una notifica. Il testo originale non viene salvato. Una conferma Fineco in uscita non equivale a un accredito Poste.</p>
+  <div class="save-form"><div><label for="bank40ReceiptSource">Origine ricevuta</label><select id="bank40ReceiptSource"><option value="fineco">Fineco</option><option value="poste">Poste Italiane</option><option value="other">Altro / verifica manuale</option></select></div><div><label for="bank40ReceiptFile">Ricevuta PDF o testo</label><input type="file" id="bank40ReceiptFile" accept=".pdf,.txt,application/pdf,text/plain"></div></div>
+  <label for="bank40ReceiptText">Testo della ricevuta o della notifica</label><textarea id="bank40ReceiptText" rows="3" maxlength="30000" autocomplete="off" placeholder="Testo da analizzare solo sul dispositivo"></textarea>
+  <div class="actions"><button type="button" id="bank40Analyze">Analizza ricevuta</button><button type="button" id="bank40EraseText" class="secondary">Cancella testo</button></div>
+  <p id="bank40ReceiptHint" class="small" role="status"></p>
+  <form id="bank40ReceiptForm"><div class="save-form"><div><label for="bank40ReceiptOrder">Disposizione da riconciliare</label><select id="bank40ReceiptOrder" required></select></div><div><label for="bank40ReceiptStage">Stato verificato</label><select id="bank40ReceiptStage"><option value="unknown">Non determinato</option><option value="sent">Inviato / addebitato</option><option value="credited">Accreditato sul Libretto Smart</option></select></div><div><label for="bank40ReceiptAmount">Importo (€)</label><input id="bank40ReceiptAmount" type="number" min="0.01" max="100000000" step="0.01" required></div><div><label for="bank40ReceiptDate">Data effettiva</label><input type="date" id="bank40ReceiptDate" required></div><div><label for="bank40ReceiptRef">Riferimento operazione (facoltativo, TRN/CRO)</label><input id="bank40ReceiptRef" maxlength="80" autocomplete="off"></div></div>
+   <label class="save-checkbox"><input type="checkbox" id="bank40ReceiptVerified" required> Ho verificato la fonte, l’importo e la destinazione. Per «accreditato» ho controllato il movimento sul Libretto Smart.</label>
+   <button type="submit">Riconcilia e aggiorna registro</button>
+  </form>
+ </details>
+ <details id="bank40NativeBox"><summary>Notifiche Android e sicurezza</summary><p id="bank40NativeState" class="small muted">Le app web non possono leggere notifiche di altre app. Puoi importare le ricevute manualmente.</p><div id="bank40NativeActions" class="actions hidden"><button type="button" id="bank40EnableNative">Gestisci accesso notifiche</button><button type="button" id="bank40ImportNative" class="secondary">Leggi notifiche compatibili</button><button type="button" id="bank40ClearNative" class="secondary">Svuota notifiche locali</button></div><div id="bank40NativeList"></div></details>
+ <div class="save-section-head"><h3>Disposizioni e riconciliazioni</h3></div><div id="bank40History"></div>
+ <p class="small muted">Nessun ordine viene trasmesso da BustaPaga. Le disposizioni sono bozze locali; l’eventuale invio avviene solo attraverso il servizio ufficiale della banca. Gli accrediti riconciliati alimentano il registro una volta sola.</p>
+</div>
 <div class="card"><div class="save-goal-head"><h2>Obiettivo annuale</h2><strong id="saveGoalValue" class="save-goal-number">—</strong></div><div id="saveGoalProgress" class="save-progress" role="progressbar" aria-label="Obiettivo annuale" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div><p id="saveGoalText" class="muted small"></p><p id="saveReminder" role="status"></p></div>
 <div class="save-chart-grid"><div class="card"><h2>Quota mensile e versamenti</h2><div class="save-legend"><span><i></i>Obiettivo sul netto</span><span><i class="paid"></i>Versato verificato</span></div><div id="saveChartMonthly" class="save-chart"></div></div><div class="card"><h2>Crescita del risparmio</h2><div class="save-legend"><span><i></i>Obiettivo cumulato</span><span><i class="paid"></i>Versato cumulato</span></div><div id="saveChartCumulative" class="save-chart"></div></div></div>
 <div class="card" id="savePlanCard"><div class="save-section-head"><h2>Piano mensile <span id="saveYearLabel"></span></h2><select id="saveFilter" aria-label="Filtra mensilità"><option value="all">Tutti i mesi</option><option value="due">Obiettivo da completare</option><option value="pending">Trasferimento ricorrente da verificare</option><option value="done">Obiettivo raggiunto</option><option value="missing">Senza quota calcolabile</option></select></div><div id="saveMonths" class="save-month-list"></div><p class="small muted">Il previsto non è un versamento effettivo. Gli obiettivi si arrotondano al centesimo; un netto assente non viene trattato come zero. I versamenti si possono registrare anche senza un cedolino.</p></div>
 <div class="card hidden" id="saveExclusionEditor"><h2>Escludi una parte del netto</h2><p id="saveExclusionLabel" class="muted"></p><form id="saveExclusionForm"><label for="saveExclusion">Importo netto da escludere (€)</label><input id="saveExclusion" type="number" min="0" max="100000000" step="0.01" required><p class="small muted">Inserisci esclusivamente l’importo netto effettivo di premi, arretrati o tredicesima che non vuoi includere. Inserisci 0 per includere tutto.</p><div class="actions"><button type="submit">Salva esclusione</button><button type="button" class="secondary" id="saveExclusionCancel">Annulla</button></div></form></div>
 <div class="card" id="savePaymentCard"><h2 id="savePaymentTitle">Registra un versamento</h2><p class="muted small">Inserisci solo trasferimenti già verificati su Poste. Il registro non esegue operazioni bancarie.</p><form id="savePaymentForm"><div class="save-form"><div><label for="savePaymentMonth">Mese di competenza</label><select id="savePaymentMonth" required></select></div><div><label for="savePaymentKind">Tipo di movimento</label><select id="savePaymentKind"><option value="manual">Bonifico / girofondo singolo</option><option value="recurring">Bonifico / girofondo ricorrente</option><option value="integration">Integrazione mensile</option></select></div><div><label for="savePaymentAmount">Importo versato (€)</label><input id="savePaymentAmount" type="number" min="0.01" max="100000000" step="0.01" required placeholder="0,00"></div><div><label for="savePaymentDate">Data effettiva</label><input id="savePaymentDate" type="date" required></div><div><label for="savePaymentNote">Nota (facoltativa)</label><input id="savePaymentNote" maxlength="100" placeholder="Es. versamento mensile"></div></div><label class="save-checkbox"><input id="savePaymentVerified" type="checkbox" required> Ho verificato il movimento effettivo su Poste</label><p class="small muted">Non inserire IBAN, PIN, password o altri dati bancari nelle note.</p><div class="actions"><button type="submit" id="savePaymentSubmit">Registra versamento</button><button type="button" class="secondary hidden" id="savePaymentCancel">Annulla modifica</button></div></form><p id="saveNotice" class="small" role="status" aria-live="polite"></p></div>
 <div class="card"><div class="save-section-head"><h2>Registro versamenti</h2><button id="saveExport" class="secondary">Esporta CSV</button></div><div id="saveDuplicateNotice" class="small warn" role="status"></div><div id="saveHistory" class="scroll"></div><p class="small muted">I movimenti vengono attribuiti all’anno di competenza. Gli importi restano locali e non vengono inviati a Poste o a GitHub.</p></div>
-<div class="card save-privacy"><h2>Protezione dei dati</h2><p class="small muted">BustaPaga Control non si connette al conto e non conserva credenziali, IBAN o token bancari. Il registro è memorizzato nel browser; non è cifrato automaticamente. Per proteggere i dati fuori dal dispositivo usa il backup cifrato. Il file calendario non contiene stipendi, somme o dati bancari.</p><button id="saveBackupShortcut" class="secondary" type="button">Vai ai backup</button></div>
+<div class="card save-privacy"><h2>Protezione dei dati</h2><p class="small muted">BustaPaga Control non si connette al conto e non conserva credenziali o token bancari. Le coordinate del beneficiario, se configurate, sono cifrate con una password locale. Il registro è memorizzato nel browser; non è cifrato automaticamente. Per proteggere i dati fuori dal dispositivo usa il backup cifrato. Il file calendario non contiene stipendi, somme o dati bancari.</p><button id="saveBackupShortcut" class="secondary" type="button">Vai ai backup</button></div>
 </section>
 <section id="illness" class="panel hidden">
 <div class="card"><h2>Malattia: giorni, ore e importi</h2><p class="muted">I cedolini SKF riportano normalmente nel mese di paga le assenze del mese precedente. Il riepilogo è quindi organizzato per <strong>mese dell’assenza</strong>, non per mese di emissione del cedolino.</p><div id="illnessSummary" class="grid"></div></div>
@@ -359,13 +397,13 @@ $('saveDay').onclick=async()=>{if(!selectedDate)return;let h=$('dayHours').value
 $('deleteDay').onclick=async()=>{if(!selectedDate)return;if(!days.some(x=>x.date===selectedDate))return alert('Questa data proviene dal cedolino. Puoi confermarla o correggerla, ma per eliminarla dalla fonte occorre correggere il documento importato.');if(confirm('Rimuovere la registrazione di '+selectedDate+'?')){await dbAction('readwrite',s=>s.delete(selectedDate),DAYSTORE);$('dayEditor').classList.add('hidden');await load()}};
 $('closeDay').onclick=()=>{$('dayEditor').classList.add('hidden')};
 function renderChart(rs){const valid=rs.filter(r=>Number.isFinite(r.fields.net));if(!valid.length){$('chart').innerHTML='<p class="muted">Carica cedolini per visualizzare il grafico.</p>';return}const max=Math.max(...valid.map(r=>r.fields.net),0),min=Math.min(...valid.map(r=>r.fields.net),0),span=max-min||1,w=760,h=250,y=v=>20+(max-v)*185/span,zero=y(0),bw=Math.min(43,600/valid.length),step=670/valid.length;const bars=valid.map((r,i)=>{const x=60+i*step,yy=y(r.fields.net);return '<rect x="'+x+'" y="'+Math.min(yy,zero)+'" width="'+bw+'" height="'+Math.abs(zero-yy)+'" rx="4" fill="'+(r.fields.net<0?'#d36b81':'#46a8d1')+'"><title>'+safe(r.period)+' '+euro(r.fields.net)+'</title></rect><text x="'+(x+bw/2)+'" y="225" text-anchor="middle" fill="#b9dbe5" font-size="12">'+safe(MONTHS[(r.month||1)-1].slice(0,3))+'</text>'}).join('');$('chart').innerHTML='<svg role="img" aria-label="Grafico stipendi netti" viewBox="0 0 '+w+' '+h+'"><line x1="45" y1="'+zero+'" x2="745" y2="'+zero+'" stroke="#9eafbc"/>'+bars+'</svg>'}
-async function pdfText(file){const pdfjs=await import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';let pdf=await pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise,out=[];for(let p=1;p<=pdf.numPages;p++){let page=await pdf.getPage(p),items=(await page.getTextContent()).items,lines=new Map();for(let it of items){if(!it.str?.trim())continue;let y=Math.round(it.transform[5]/2)*2;if(!lines.has(y))lines.set(y,[]);lines.get(y).push(it)}out.push([...lines.entries()].sort((a,b)=>b[0]-a[0]).map(([_,arr])=>arr.sort((a,b)=>a.transform[4]-b.transform[4]).map(x=>x.str).join(' ')).join('\n'))}return out.join('\n')}
+async function pdfText(file){const native=location.hostname==='appassets.androidplatform.net';const pdfjs=await import(native?'./pdf.min.mjs':'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc=native?new URL('./pdf.worker.min.mjs',location.href).href:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';let pdf=await pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise,out=[];for(let p=1;p<=pdf.numPages;p++){let page=await pdf.getPage(p),items=(await page.getTextContent()).items,lines=new Map();for(let it of items){if(!it.str?.trim())continue;let y=Math.round(it.transform[5]/2)*2;if(!lines.has(y))lines.set(y,[]);lines.get(y).push(it)}out.push([...lines.entries()].sort((a,b)=>b[0]-a[0]).map(([_,arr])=>arr.sort((a,b)=>a.transform[4]-b.transform[4]).map(x=>x.str).join(' ')).join('\n'))}return out.join('\n')}
 $('analyze').onclick=async()=>{let files=[...$('files').files];if(!files.length){$('status').textContent='Seleziona almeno un PDF.';return}let ok=0,errors=[];$('analyze').disabled=true;for(let f of files){try{$('status').textContent='Analisi '+(ok+errors.length+1)+'/'+files.length+': '+f.name;let text=await pdfText(f);if(text.trim().length<80)throw Error('PDF senza testo selezionabile (OCR necessario)');let r=parsePayslip(text,f.name);await put(r);ok++}catch(e){errors.push(f.name+': '+e.message)}}$('analyze').disabled=false;await load();$('status').textContent='Importati '+ok+' PDF.'+(errors.length?'\nProblemi:\n'+errors.join('\n'):'')};
 $('archiveList').onclick=async e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.edit)openEditor(b.dataset.edit);if(b.dataset.delete&&confirm('Eliminare questo cedolino dall’archivio locale?')){await del(b.dataset.delete);await load()}};
 function openEditor(id){selected=records.find(r=>r.id===id);if(!selected)return;$('editor').classList.remove('hidden');$('editFields').innerHTML=Object.entries(LABELS).map(([k,v])=>'<div><label for="field-'+k+'">'+safe(v)+'</label><input id="field-'+k+'" inputmode="decimal" value="'+(selected.fields[k]==null?'':String(selected.fields[k]).replace('.',','))+'"></div>').join('');$('editor').scrollIntoView({behavior:'smooth'})}
 $('saveEdit').onclick=async()=>{if(!selected)return;for(let k of Object.keys(LABELS))selected.fields[k]=parseNum($('field-'+k).value);selected.manual=true;selected.updatedAt=new Date().toISOString();await put(selected);selected=null;$('editor').classList.add('hidden');await load()};
 $('cancelEdit').onclick=()=>{$('editor').classList.add('hidden');selected=null};
-function download(name,data,type){let url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+function download(name,data,type){if(typeof window.BpcAndroid==='object'&&typeof window.BpcAndroid.saveFile==='function'){window.BpcAndroid.saveFile(name,String(data),type);return;}let url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
 $('exportJson').onclick=()=>download('bustapaga-control-backup.json',JSON.stringify(backupPayload(),null,2),'application/json');
 $('exportCsv').onclick=()=>{let headers=['Periodo','File',...Object.values(LABELS)],rows=records.map(r=>[r.period,r.filename,...Object.keys(LABELS).map(k=>r.fields[k])]);let csv=[headers,...rows].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');download('bustapaga-control.csv','\ufeff'+csv,'text/csv;charset=utf-8')};
 $('restoreBtn').onclick=async()=>{let f=$('restore').files[0];if(!f)return alert('Seleziona un backup JSON.');try{let data=await decodeBackup(f);if(data.app!=='BustaPaga Control'||!Array.isArray(data.records))throw Error('Formato non riconosciuto');if(!confirm('Importare '+data.records.length+' cedolini? I mesi già presenti verranno sostituiti. Se presente, verrà ripristinato anche il piano di risparmio, unendo il registro per identificativo.'))return;for(let r of data.records){if(!r.id||!r.fields||typeof r.fields!=='object')continue;await put(r)}if(data.controlStates&&typeof data.controlStates==='object'&&!Array.isArray(data.controlStates)){for(const [k,v] of Object.entries(data.controlStates)){if(['open','reviewing','resolved'].includes(v))controlStates[k]=v}try{localStorage.setItem(CONTROL_STATES_KEY,JSON.stringify(controlStates))}catch(e){}}if(Array.isArray(data.days))for(let d of data.days){if(/^\d{4}-\d{2}-\d{2}$/.test(d.date)&&['sick','vacation','rol'].includes(d.type))await dbAction('readwrite',s=>s.put(d),DAYSTORE)}if(data.savings)restoreSavings(data.savings);await load();alert('Ripristino completato')}catch(e){alert('Backup non valido: '+e.message)}};
@@ -502,7 +540,72 @@ const SOURCE_BANKS={fineco:{name:'Fineco',url:'https://it.finecobank.com/',trans
 const MODE_NAMES={guided:'Semiautomatica',automatic:'Automatica',mixed:'Mista'};
 const MODE_HELP={guided:'Calcola la quota dal netto, copia l’importo e autorizza il trasferimento nel servizio bancario ufficiale. Nessuna disposizione automatica viene inviata da qui.',automatic:'Il trasferimento di importo fisso viene programmato da te presso il conto di origine. BustaPaga mostra la differenza rispetto all’obiettivo percentuale e registra solo i movimenti verificati.',mixed:'Programma un trasferimento fisso presso il conto di origine. Dopo aver verificato il movimento, BustaPaga calcola l’integrazione esatta per raggiungere la quota prevista.'};
 const KIND_NAMES={manual:'Singolo / manuale',recurring:'Bonifico / Girofondo ricorrente',integration:'Integrazione'};
-const savingsDefault=()=>({version:2,settings:{enabled:true,source:'fineco',percent:10,dueDay:15,goal:0,destination:'Libretto Smart',mode:'guided',limit:0,fixedAmount:0,fixedDay:15,fixedStart:'',fixedEnd:'',fixedActive:false},exclusions:{},payments:[],recurringChecks:{}});
+// Smart Banking: local drafts and verified reconciliation, never payment initiation.
+const BANK40_STAGES={draft:'Preparato',sent:'Inviato · in attesa di accredito',credited:'Accreditato · registrato',cancelled:'Chiuso senza esecuzione'};
+const bank40Default=()=>({vault:null,orders:[],receipts:[]});
+const bank40Id=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+const bank40ValidId=id=>typeof id==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(id);
+function normalizeBanking(raw,payments=[]){
+ const b=bank40Default(),v=raw?.vault;
+ const valid64=(x,max)=>typeof x==='string'&&x.length<=max&&/^[A-Za-z0-9+/]+={0,2}$/.test(x);
+ if(v?.format==='BPC-BEN-1'&&valid64(v.salt,32)&&valid64(v.iv,24)&&valid64(v.ciphertext,2048))b.vault={format:v.format,salt:v.salt,iv:v.iv,ciphertext:v.ciphertext};
+ const seen=new Set();
+ if(Array.isArray(raw?.orders))for(const o of raw.orders){
+  if(!o||!bank40ValidId(o.id)||seen.has(o.id)||!validMonth(o.month)||!validDate(o.created)||!validCents(o.amount)||o.amount<=0||!Object.hasOwn(SOURCE_BANKS,o.source)||!Object.hasOwn(KIND_NAMES,o.kind)||!Object.hasOwn(BANK40_STAGES,o.stage))continue;
+  const linked=payments.find(p=>p.id===o.paymentId&&p.month===o.month&&p.amount===o.amount);
+  const stage=o.stage==='credited'&&!linked?'sent':o.stage;
+  seen.add(o.id);b.orders.push({id:o.id,month:o.month,created:o.created,amount:o.amount,source:o.source,kind:o.kind,stage,paymentId:stage==='credited'?linked.id:null});
+ }
+ const receiptSeen=new Set();
+ if(Array.isArray(raw?.receipts))for(const r of raw.receipts){
+  if(!r||!bank40ValidId(r.id)||receiptSeen.has(r.id)||!seen.has(r.orderId)||!['sent','credited'].includes(r.stage)||!['fineco','poste','other'].includes(r.source)||!validCents(r.amount)||r.amount<=0||!validDate(r.date))continue;
+  receiptSeen.add(r.id);b.receipts.push({id:r.id,orderId:r.orderId,stage:r.stage,source:r.source,amount:r.amount,date:r.date,refHash:typeof r.refHash==='string'&&/^[a-f0-9]{64}$/.test(r.refHash)?r.refHash:''});
+ }
+ return b;
+}
+const activeBank40=(month,state=savings)=>state.banking?.orders?.find(o=>o.month===month&&['draft','sent'].includes(o.stage))||null;
+const bank40Cause=o=>'RISPARMIO '+o.month+' BPC-'+o.id.slice(0,8).toUpperCase();
+function bank40LatestRecord(source=records){
+ const a=source.filter(r=>Number.isInteger(Number(r.year))&&Number(r.year)>=2000&&Number(r.year)<=2099&&Number.isInteger(Number(r.month))&&Number(r.month)>=1&&Number(r.month)<=12).sort((a,b)=>Number(b.year)-Number(a.year)||Number(b.month)-Number(a.month));
+ return a[0]||null;
+}
+function bank40IbanValid(value){
+ const s=String(value||'').replace(/\s/g,'').toUpperCase();if(!/^IT\d{2}[A-Z]\d{10}[A-Z0-9]{12}$/.test(s))return false;
+ let rem=0;for(const ch of s.slice(4)+s.slice(0,4)){const v=/[0-9]/.test(ch)?ch:String(ch.charCodeAt(0)-55);for(const d of v)rem=(rem*10+Number(d))%97;}return rem===1;
+}
+async function bank40Encrypt(name,iban,password){
+ if(password.length<12)throw Error('Scegli una password locale di almeno 12 caratteri.');
+ iban=iban.replace(/\s/g,'').toUpperCase();name=name.trim();
+ if(!name||name.length>100||!bank40IbanValid(iban))throw Error('Controlla intestatario e IBAN italiano.');
+ const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await deriveKey(password,salt);
+ const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify({name,iban})));
+ return {format:'BPC-BEN-1',salt:b64(salt),iv:b64(iv),ciphertext:b64(new Uint8Array(cipher))};
+}
+async function bank40Decrypt(v,password){
+ const key=await deriveKey(password,unb64(v.salt)),plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(v.iv)},key,unb64(v.ciphertext)),p=JSON.parse(dec.decode(plain));
+ if(typeof p.name!=='string'||!bank40IbanValid(p.iban))throw Error('Beneficiario non valido');return p;
+}
+// Parse only explicitly labelled amounts. Ambiguous values require correction, not a guess.
+function bank40ParseReceipt(text,source){
+ const t=String(text||'').slice(0,30000).replace(/\u00a0/g,' '),lower=t.toLowerCase();
+ const vals=[...t.matchAll(/\bimporto(?:\s+(?:del\s+bonifico|bonifico|accreditato|addebitato|trasferito|operazione))?\s*(?:[:=]|EUR|€)?\s*(?:EUR\s*|€\s*)?([0-9]+(?:[ .][0-9]{3})*(?:[,.][0-9]{2})?)(?![\d,.])/gi)].map(m=>{let v=m[1].replace(/\s/g,'');if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');return cents(Number(v))}).filter(v=>validCents(v)&&v>0);
+ const unique=[...new Set(vals)],dates=[];
+ for(const m of t.matchAll(/\b(\d{2})[\/.\-](\d{2})[\/.\-](20\d{2})\b|\b(20\d{2})-(\d{2})-(\d{2})\b/g)){const d=m[1]?m[3]+'-'+m[2]+'-'+m[1]:m[4]+'-'+m[5]+'-'+m[6];if(validDate(d))dates.push(d)}
+ const ds=[...new Set(dates)],ref=t.match(/\b(?:TRN|CRO)\s*[:=]?\s*([A-Z0-9]{8,40})\b/i)?.[1]?.toUpperCase()||'';
+ const negative=/\b(?:annullat[oa]|rifiutat[oa]|respint[oa]|stornat[oa]|non\s+(?:eseguit[oa]|accreditat[oa]|addebitat[oa])|in lavorazione|da autorizzare|programmato|richiesta)\b/i.test(lower);
+ let stage='unknown';
+ if(!negative&&source==='fineco'&&/\b(?:bonifico\s+(?:in uscita\s+)?eseguito|bonifico\s+addebitato|addebito\s+bonifico)\b/i.test(lower)&&!/\b(?:bonifico ricevuto|accredito|stipendio)\b/i.test(lower))stage='sent';
+ if(!negative&&source==='poste'&&/\b(?:accredito|accreditato|bonifico ricevuto|bonifico in entrata)\b/i.test(lower)&&/\blibretto\b/i.test(lower))stage='credited';
+ const cause=t.match(/\bBPC-([A-Z0-9]{4,8})\b/i)?.[1]?.toUpperCase()||'';
+ return {amount:unique.length===1?unique[0]:null,date:ds.length===1?ds[0]:'',stage,ref,cause,ambiguous:unique.length>1||ds.length>1};
+}
+async function bank40RefHash(ref){
+ const value=String(ref||'').replace(/\s/g,'').toUpperCase();if(!value)return '';
+ if(!/^[A-Z0-9-]{8,80}$/.test(value))throw Error('Riferimento non valido; lascia vuoto se non disponibile.');
+ return [...new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(value)))].map(v=>v.toString(16).padStart(2,'0')).join('');
+}
+
+const savingsDefault=()=>({version:2,settings:{enabled:true,source:'fineco',percent:10,dueDay:15,goal:0,destination:'Libretto Smart',mode:'guided',limit:0,fixedAmount:0,fixedDay:15,fixedStart:'',fixedEnd:'',fixedActive:false},exclusions:{},payments:[],recurringChecks:{},banking:bank40Default()});
 function normalizeSavings(raw){
  const s=savingsDefault(),f=raw?.settings;
  if(f&&typeof f==='object'){
@@ -527,6 +630,7 @@ function normalizeSavings(raw){
   if(!p||typeof p.id!=='string'||!/^[-a-zA-Z0-9_]{1,100}$/.test(p.id)||seen.has(p.id)||!validMonth(p.month)||!validDate(p.date)||!validCents(p.amount)||p.amount===0)continue;
   seen.add(p.id);s.payments.push({id:p.id,month:p.month,date:p.date,amount:p.amount,kind:Object.hasOwn(KIND_NAMES,p.kind)?p.kind:'manual',note:typeof p.note==='string'?p.note.slice(0,100):''});
  }
+ s.banking=normalizeBanking(raw?.banking,s.payments);
  return s;
 }
 let savings=savingsDefault(),savingsStorageError=false,savingsSeenRaw=null;
@@ -557,7 +661,7 @@ function restoreSavings(raw){
   // Se un backup precedente non identifica il tipo, non perdere la classificazione 3.3 già verificata.
   existing.set(p.id,!modern&&originalIds.has(p.id)?{...p,kind:existing.get(p.id).kind}:p);
  }
- const merged={version:2,settings,exclusions:{...savings.exclusions,...incoming.exclusions},recurringChecks:{...savings.recurringChecks,...incoming.recurringChecks},payments:[...existing.values()]};
+ const merged={version:2,settings,exclusions:{...savings.exclusions,...incoming.exclusions},recurringChecks:{...savings.recurringChecks,...incoming.recurringChecks},payments:[...existing.values()],banking:{vault:savings.banking.vault||incoming.banking.vault,orders:[...new Map([...incoming.banking.orders,...savings.banking.orders].map(o=>[o.id,o])).values()],receipts:[...new Map([...incoming.banking.receipts,...savings.banking.receipts].map(o=>[o.id,o])).values()]}};
  if(!persistSavings(merged,true))throw Error('Impossibile ripristinare il piano di risparmio');
 }
 function savingsYears(state=savings){
@@ -585,7 +689,7 @@ function savingsRows(year,source=records,state=savings,today=localDate()){
   const fixedDate=plannedFixed?monthDay(year,i,f.fixedDay):null;
   const reminderDate=pending&&nextDate(fixedDate)>due?nextDate(fixedDate):due;
   // Non suggerire un secondo trasferimento prima che il girofondo ricorrente sia verificato.
-  const guideAmount=f.enabled&&f.mode!=='automatic'&&!pending?remaining:null;
+  const guideAmount=f.enabled&&f.mode!=='automatic'&&!pending&&!activeBank40(month,state)?remaining:null;
   const estimatedIntegration=f.enabled&&f.mode==='mixed'&&pending&&target!==null?Math.max(0,target-paid-plannedFixed):null;
   const possibleExcess=pending&&target!==null?Math.max(0,paid+plannedFixed-target):0;
   let status='missing',label=matches.length>1?'Cedolini multipli':invalid?'Verifica esclusione':!f.enabled?'Piano sospeso':net===null?(matches.length?'Netto da verificare':'Cedolino assente'):'Non calcolabile';
@@ -640,6 +744,7 @@ function renderGuide(rows=savingsRows(+$('year').value)){
   if(r.estimatedIntegration!==null)msg+='Integrazione stimata dopo il girofondo: '+moneyC(r.estimatedIntegration)+'. ';
   msg+='Non copiare o trasferire un’integrazione prima di verificare il movimento. Se lo hai già registrato come singolo, modifica il tipo nel registro.';
  }else if(f.mode==='automatic')msg+='La modalità automatica usa l’importo fisso impostato presso il conto di origine; nessun ulteriore importo è suggerito.';
+ else if(activeBank40(r.month))msg+='Disposizione Smart Banking già aperta: verifica l’esito prima di inviare un’altra somma.';
  else if(r.guideAmount===null)msg+='Il netto del cedolino non consente ancora di calcolare una quota.';
  else if(r.guideAmount===0)msg+='Non ci sono altri versamenti da fare per l’obiettivo corrente.';
  else msg+='Da trasferire per raggiungere l’obiettivo: '+moneyC(r.guideAmount)+'. L’importo è solo un calcolo, non un ordine.';
@@ -678,7 +783,7 @@ function renderSavings(){
  const overdue=unfinished.filter(r=>r.reminderDate<today),next=unfinished.find(r=>r.reminderDate>=today);
  $('saveReminder').textContent=(overdue.length?overdue.length+' mensilità da verificare o completare. ':'')+(next?'Prossimo promemoria: '+formatDate(next.reminderDate)+' · '+(next.pending?'verifica il trasferimento sul Libretto Smart.':'controlla la quota residua.'):!overdue.length?'Nessun promemoria sulle quote disponibili.':'')+(missing&&f.enabled?' Quota disponibile per '+known.length+' mesi su 12.':'')+(!f.enabled?' Calcolo locale sospeso.':'');
  $('saveEnabled').checked=f.enabled;$('savePercent').value=f.percent;$('saveDueDay').value=f.dueDay;$('saveGoal').value=f.goal/100;$('saveDestination').value=f.destination;$('saveMode').value=f.mode;$('saveSource').value=f.source;$('saveLimit').value=f.limit/100;$('saveFixed').value=f.fixedAmount/100;$('saveFixedDay').value=f.fixedDay;$('saveFixedStart').value=f.fixedStart||localDate().slice(0,7);$('saveFixedEnd').value=f.fixedEnd;$('saveFixedActive').checked=f.fixedActive;
- renderModeHelp();renderGuide(rows);
+ renderModeHelp();renderGuide(rows);bank40Render();
  if(savingsStorageError)$('saveNotice').textContent='Impossibile leggere il piano salvato. Ripristina un backup valido prima di modificare i dati.';
  renderSaveChart('saveChartMonthly',rows,false);renderSaveChart('saveChartCumulative',rows,true);
  renderSavingsMonths(rows);
@@ -698,7 +803,7 @@ $('saveFilter').onchange=()=>renderSavingsMonths();
 $('saveSettingsShortcut').onclick=()=>{$('saveSettings').open=true;$('saveSettings').scrollIntoView({behavior:'smooth'})};
 $('saveBackupShortcut').onclick=()=>{openTab('settings');$('encryptedBackup').scrollIntoView({behavior:'smooth',block:'center'})};
 $('saveMode').onchange=renderModeHelp;$('saveSource').onchange=renderModeHelp;
-$('saveGuideMonth').onchange=()=>{guideNotice('');renderGuide()};
+$('saveGuideMonth').onchange=()=>{guideNotice('');renderGuide();bank40Render()};
 $('saveSettingsForm').onsubmit=e=>{
  e.preventDefault();const percent=$('savePercent').valueAsNumber,dueDay=$('saveDueDay').valueAsNumber,goal=cents($('saveGoal').valueAsNumber),limit=cents($('saveLimit').valueAsNumber),mode=$('saveMode').value,source=$('saveSource').value;
  const fixedAmount=$('saveFixed').value===''?0:cents($('saveFixed').valueAsNumber),fixedDay=$('saveFixedDay').valueAsNumber,fixedStart=$('saveFixedStart').value,fixedEnd=$('saveFixedEnd').value,fixedActive=$('saveFixedActive').checked;
@@ -717,7 +822,7 @@ $('saveSettingsForm').onsubmit=e=>{
 };
 $('saveMonths').onclick=e=>{
  const b=e.target.closest('button');if(!b)return;
- if(b.dataset.saveGuide){$('saveGuideMonth').value=b.dataset.saveGuide;guideNotice('');renderGuide();$('saveGuideCard').scrollIntoView({behavior:'smooth'})}
+ if(b.dataset.saveGuide){$('saveGuideMonth').value=b.dataset.saveGuide;guideNotice('');renderGuide();bank40Render();$('saveGuideCard').scrollIntoView({behavior:'smooth'})}
  if(b.dataset.savePay){
   const r=savingsRows(+$('year').value).find(r=>r.month===b.dataset.savePay);if(!r)return;
   fillPayment(r.month,savings.settings.mode==='mixed'&&!r.pending?'integration':'manual',r.guideAmount);
@@ -755,6 +860,8 @@ $('savePaymentForm').onsubmit=e=>{
  e.preventDefault();const month=$('savePaymentMonth').value,amount=cents($('savePaymentAmount').valueAsNumber),date=$('savePaymentDate').value,note=$('savePaymentNote').value.trim(),kind=$('savePaymentKind').value;
  if(!validMonth(month)||!validCents(amount)||amount===0||!validDate(date)||date>localDate()||!Object.hasOwn(KIND_NAMES,kind))return alert('Controlla importo, mese, tipo e data effettiva del versamento.');
  if(!$('savePaymentVerified').checked)return alert('Registra il versamento solo dopo aver verificato il movimento effettivo su Poste.');
+ if(editingPayment&&savings.banking.orders.some(o=>o.paymentId===editingPayment))return alert('Questo movimento è stato riconciliato in Smart Banking. Riapri la verifica per correggerlo.');
+ if(activeBank40(month)&&!editingPayment&&kind!=='recurring')return alert('Per questo mese esiste una disposizione Smart Banking: riconciliala prima di aggiungere un versamento.');
  const id=editingPayment||(globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2));
  const entry={id,month,amount,date,kind,note};
  const duplicate=possibleDuplicate(entry);
@@ -766,6 +873,7 @@ $('savePaymentForm').onsubmit=e=>{
 $('savePaymentCancel').onclick=()=>resetPaymentForm(+$('year').value);
 $('saveHistory').onclick=e=>{
  const b=e.target.closest('button');if(!b)return;const p=savings.payments.find(p=>p.id===(b.dataset.saveEdit||b.dataset.saveDelete));if(!p)return;
+ if(savings.banking.orders.some(o=>o.paymentId===p.id)){alert('Questo versamento è riconciliato in Smart Banking. Riapri la verifica dalla disposizione per correggerlo.');return;}
  if(b.dataset.saveEdit){editingPayment=p.id;$('savePaymentMonth').value=p.month;$('savePaymentAmount').value=p.amount/100;$('savePaymentDate').value=p.date;$('savePaymentNote').value=p.note;$('savePaymentKind').value=p.kind;$('savePaymentVerified').checked=false;$('savePaymentTitle').textContent='Modifica versamento';$('savePaymentSubmit').textContent='Salva modifica';$('savePaymentCancel').classList.remove('hidden');$('savePaymentCard').scrollIntoView({behavior:'smooth'});}
  if(b.dataset.saveDelete&&confirm('Eliminare questa registrazione dal libretto virtuale? Il trasferimento bancario non verrà modificato.')){if(persistSavings({...savings,payments:savings.payments.filter(x=>x.id!==p.id)})){if(editingPayment===p.id)resetPaymentForm(+$('year').value);renderSavings();saveNotice('Registrazione eliminata.');}}
 };
@@ -793,8 +901,120 @@ $('saveExport').onclick=()=>{
  download('bustapaga-risparmio-'+y+'.csv','\ufeff'+data.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n'),'text/csv;charset=utf-8');
 };
 window.addEventListener('storage',e=>{if(e.key===SAVINGS_KEY||e.key===null){try{savingsSeenRaw=localStorage.getItem(SAVINGS_KEY);savings=normalizeSavings(JSON.parse(savingsSeenRaw||'null'));savingsStorageError=false;render()}catch(err){savingsStorageError=true}}});
+
+let bank40Selected=null,bank40Analyzed=null;
+const bank40Notice=(message)=>{$('bank40Status').textContent=message};
+const bank40Native=()=>typeof window.BpcAndroid==='object'&&typeof window.BpcAndroid.getInbox==='function';
+function bank40Render(){
+ const latest=bank40LatestRecord(),m=latest?monthKey(Number(latest.year),Number(latest.month)):null,latestRow=m?savingsRows(Number(latest.year)).find(r=>r.month===m):null;
+ $('bank40Month').textContent=m?MONTHS[Number(latest.month)-1]+' '+latest.year:'Nessun cedolino';
+ $('bank40Net').textContent=moneyC(latestRow?.net??null);$('bank40Amount').textContent=moneyC(latestRow?.remaining??null);
+ const row=guideRow(),active=row?activeBank40(row.month):null;
+ $('bank40Latest').disabled=!m;$('bank40Prepare').disabled=!(row?.guideAmount>0)||!!active;
+ bank40Notice(active?'Esiste già una disposizione aperta per '+active.month+'. Verifica l’esito prima di preparare un altro bonifico.':row?.pending?'Attendi la verifica del trasferimento ricorrente.':row?.guideAmount>0?'Quota disponibile per '+row.month+': '+moneyC(row.guideAmount)+'. La banca richiederà la tua autorizzazione.':'Nessuna nuova disposizione disponibile per il mese selezionato.');
+ $('bank40VaultStatus').textContent=savings.banking.vault?'Beneficiario cifrato presente. Per copiarlo occorre la password locale.':'Nessun beneficiario configurato. Puoi procedere comunque usando le coordinate già salvate nella banca.';
+ $('bank40DeleteVault').disabled=!savings.banking.vault;
+ const orders=savings.banking.orders;
+ if(!orders.some(o=>o.id===bank40Selected&&o.month===row?.month))bank40Selected=active?.id||orders.filter(o=>o.month===row?.month).at(-1)?.id||null;
+ const o=orders.find(o=>o.id===bank40Selected),isOpen=o&&['draft','sent'].includes(o.stage);
+ $('bank40OrderPanel').classList.toggle('hidden',!o);$('bank40UnlockPanel').classList.toggle('hidden',!savings.banking.vault||!isOpen);
+ const stale=!!(o&&o.stage==='draft'&&row?.month===o.month&&row.remaining!==null&&row.remaining!==o.amount);const canCopy=!!(o&&o.stage==='draft'&&!stale);for(const id of ['bank40CopyAmount','bank40CopyCause','bank40CopyName','bank40CopyIban'])$(id).disabled=!canCopy;for(const id of ['bank40OpenBank','bank40Cancel'])$(id).disabled=!isOpen;$('bank40OpenBank').textContent=o?.stage==='sent'?'Verifica presso la banca':'Apri banca ufficiale';
+ $('bank40MarkSent').disabled=!o||o.stage!=='draft';
+ if(o){$('bank40OrderTitle').textContent='Disposizione '+o.month+' · '+BANK40_STAGES[o.stage];
+  $('bank40OrderDetails').innerHTML=[['Importo',moneyC(o.amount)],['Conto',SOURCE_BANKS[o.source].name],['Causale',bank40Cause(o)]].map(([k,v])=>'<div><small>'+safe(k)+'</small><strong>'+safe(v)+'</strong></div>').join('');
+  $('bank40OrderMessage').textContent=o.stage==='credited'?'Accredito già registrato.':o.stage==='cancelled'?'Ordine locale chiuso.':(row?.month===o.month&&row.remaining!==null&&row.remaining!==o.amount?'Attenzione: la quota residua attuale è cambiata. Verifica prima di inviare. ':'')+'Copia i dati e autorizza esclusivamente sulla banca ufficiale. Controlla l’IBAN e il beneficiario.';
+ }
+ const options=orders.filter(x=>['draft','sent'].includes(x.stage)),current=$('bank40ReceiptOrder').value;
+ $('bank40ReceiptOrder').innerHTML='<option value="">Seleziona disposizione</option>'+options.map(x=>'<option value="'+safe(x.id)+'">'+safe(x.month+' · '+moneyC(x.amount)+' · '+BANK40_STAGES[x.stage])+'</option>').join('');
+ $('bank40ReceiptOrder').value=options.some(x=>x.id===current)?current:options.some(x=>x.id===o?.id)?o.id:'';
+ $('bank40ReceiptDate').max=localDate();
+ $('bank40History').innerHTML=orders.length?orders.slice().reverse().map(x=>'<div class="bank40-row"><div><strong>'+safe(x.month+' · '+moneyC(x.amount))+'</strong><p class="small muted">'+safe(SOURCE_BANKS[x.source].name+' · '+bank40Cause(x))+'</p><span class="bank40-badge '+safe(x.stage)+'">'+safe(BANK40_STAGES[x.stage])+'</span></div><div class="actions"><button type="button" class="secondary" data-bank40-view="'+safe(x.id)+'">Dettagli</button>'+(x.stage==='credited'?'<button type="button" class="secondary" data-bank40-reopen="'+safe(x.id)+'">Riapri verifica</button>':'')+'</div></div>').join(''):'<p class="muted small">Nessuna disposizione preparata.</p>';
+ if(bank40Native()){$('bank40NativeActions').classList.remove('hidden');$('bank40NativeState').textContent='Android: accesso facoltativo alle notifiche. Vengono filtrate solo quelle delle app ufficiali Fineco e Poste relative ai trasferimenti, senza codici di sicurezza. Verifica sempre l’accredito.';}
+}
+function bank40UpdateOrder(id,fn){
+ const o=savings.banking.orders.find(x=>x.id===id);if(!o)return false;
+ return persistSavings({...savings,banking:{...savings.banking,orders:savings.banking.orders.map(x=>x.id===id?fn(x):x)}});
+}
+function bank40Copy(value){if(bank40Native()&&typeof window.BpcAndroid.copy==='function'){window.BpcAndroid.copy(String(value));return Promise.resolve()}return navigator.clipboard.writeText(String(value))}
+$('bank40Latest').onclick=()=>{const r=bank40LatestRecord();if(!r)return; if(Number($('year').value)!==Number(r.year)){$('year').value=String(r.year);renderData()}$('saveGuideMonth').value=monthKey(Number(r.year),Number(r.month));renderGuide();bank40Render();$('bank40Card').scrollIntoView({behavior:'smooth'})};
+$('bank40Prepare').onclick=()=>{
+ const r=guideRow();if(!r||!(r.guideAmount>0)||activeBank40(r.month))return;
+ if(!confirm('Preparare una disposizione locale di '+moneyC(r.guideAmount)+' per '+r.month+'? Nessun bonifico sarà inviato.'))return;
+ const o={id:bank40Id(),month:r.month,created:localDate(),amount:r.guideAmount,source:savings.settings.source,kind:savings.settings.mode==='mixed'?'integration':'manual',stage:'draft',paymentId:null};
+ if(persistSavings({...savings,banking:{...savings.banking,orders:[...savings.banking.orders,o]}})){bank40Selected=o.id;renderSavings();bank40Notice('Bozza salvata. Copia i dati e apri il servizio bancario ufficiale.')}
+};
+$('bank40VaultForm').onsubmit=async e=>{e.preventDefault();const p=$('bank40Pass').value,q=$('bank40PassRepeat').value;
+ try{if(p!==q)throw Error('Le password non coincidono.');if(savings.banking.vault&&savings.banking.orders.some(o=>['draft','sent'].includes(o.stage)))throw Error('Prima chiudi o riconcilia ogni disposizione aperta.');if(savings.banking.vault&&!confirm('Sostituire il beneficiario cifrato già presente?'))return;
+  const vault=await bank40Encrypt($('bank40Name').value,$('bank40Iban').value,p);
+  if(persistSavings({...savings,banking:{...savings.banking,vault}})){for(const id of ['bank40Name','bank40Iban','bank40Pass','bank40PassRepeat'])$(id).value='';bank40Render();bank40Notice('Beneficiario cifrato salvato.')}
+ }catch(err){alert(err.message)}finally{$('bank40Pass').value='';$('bank40PassRepeat').value=''}
+};
+$('bank40DeleteVault').onclick=()=>{if(savings.banking.orders.some(o=>['draft','sent'].includes(o.stage)))return alert('Prima chiudi o riconcilia ogni disposizione aperta.');if(savings.banking.vault&&confirm('Rimuovere le coordinate cifrate dal dispositivo? Il registro e le disposizioni restano.'))if(persistSavings({...savings,banking:{...savings.banking,vault:null}}))bank40Render()};
+const bank40Chosen=()=>savings.banking.orders.find(x=>x.id===bank40Selected&&['draft','sent'].includes(x.stage));
+const bank40Copyable=()=>{const o=bank40Chosen();if(!o||o.stage!=='draft')return null;const r=savingsRows(Number(o.month.slice(0,4))).find(x=>x.month===o.month);return r?.remaining===o.amount?o:null;};
+async function bank40CopyField(field){const o=bank40Copyable();if(!o)return;try{const value=field==='amount'?(o.amount/100).toFixed(2).replace('.',','):bank40Cause(o);await bank40Copy(value);bank40Notice('Dato copiato. Nessun bonifico inviato.')}catch(err){bank40Notice('Copia non disponibile: usa i dati mostrati nella disposizione.')}} 
+$('bank40CopyAmount').onclick=()=>bank40CopyField('amount');$('bank40CopyCause').onclick=()=>bank40CopyField('cause');
+async function bank40CopyBeneficiary(field){if(!bank40Copyable()||!savings.banking.vault)return;try{const p=await bank40Decrypt(savings.banking.vault,$('bank40UnlockPass').value);await bank40Copy(p[field]);bank40Notice('Dato copiato negli appunti del dispositivo. Incollalo solo nel servizio bancario ufficiale.')}catch(err){alert('Password errata o copia non disponibile.')}finally{$('bank40UnlockPass').value=''}}
+$('bank40CopyName').onclick=()=>bank40CopyBeneficiary('name');$('bank40CopyIban').onclick=()=>bank40CopyBeneficiary('iban');
+$('bank40OpenBank').onclick=()=>{const o=bank40Chosen();if(!o)return;if(bank40Native()&&typeof window.BpcAndroid.openBank==='function')window.BpcAndroid.openBank(o.source);else window.open(SOURCE_BANKS[o.source].url,'_blank','noopener,noreferrer')};
+$('bank40MarkSent').onclick=()=>{const o=bank40Chosen();if(o?.stage==='draft'&&confirm('Hai effettivamente inoltrato il bonifico alla banca? Non verrà conteggiato finché non verifichi l’accredito.'))if(bank40UpdateOrder(o.id,x=>({...x,stage:'sent'})))renderSavings()};
+$('bank40Cancel').onclick=()=>{const o=bank40Chosen();if(o&&confirm('Confermi, dopo verifica presso la banca, che questo bonifico non è stato eseguito e non verrà eseguito? Chiudere la bozza non annulla un ordine bancario.'))if(bank40UpdateOrder(o.id,x=>({...x,stage:'cancelled'})))renderSavings()};
+$('bank40EraseText').onclick=()=>{$('bank40ReceiptText').value='';$('bank40ReceiptFile').value='';bank40Analyzed=null;$('bank40ReceiptHint').textContent='Testo rimosso.'};
+$('bank40Analyze').onclick=async()=>{try{
+ const file=$('bank40ReceiptFile').files?.[0];let body=$('bank40ReceiptText').value;
+ if(file){if(file.size>15*1024*1024)throw Error('File troppo grande (massimo 15 MB).');body=/\.pdf$/i.test(file.name)||file.type==='application/pdf'?await pdfText(file):await file.text()}
+ if(!body.trim())throw Error('Inserisci il testo o seleziona il file.');
+ const parsed=bank40ParseReceipt(body,$('bank40ReceiptSource').value);bank40Analyzed=parsed;
+ $('bank40ReceiptAmount').value=parsed.amount===null?'':(parsed.amount/100).toFixed(2);$('bank40ReceiptDate').value=parsed.date;$('bank40ReceiptStage').value=parsed.stage;$('bank40ReceiptRef').value=parsed.ref;$('bank40ReceiptVerified').checked=false;
+ const matching=savings.banking.orders.filter(o=>['draft','sent'].includes(o.stage)&&parsed.cause&&o.id.slice(0,8).toUpperCase()===parsed.cause&&o.amount===parsed.amount);
+ if(matching.length===1)$('bank40ReceiptOrder').value=matching[0].id;
+ $('bank40ReceiptHint').textContent=(parsed.ambiguous?'Valori ambigui: correggi i campi. ':'')+(parsed.stage==='unknown'?'Esito non riconosciuto: controlla il documento.':parsed.stage==='sent'?'Possibile addebito in uscita: non dimostra l’accredito.':'Possibile accredito sul libretto: verifica fonte e movimento.')+' Il testo originale non viene salvato.';
+ }catch(err){$('bank40ReceiptHint').textContent=err.message}finally{$('bank40ReceiptText').value='';$('bank40ReceiptFile').value=''}
+};
+$('bank40ReceiptSource').onchange=()=>{bank40Analyzed=null;$('bank40ReceiptStage').value='unknown';$('bank40ReceiptVerified').checked=false};
+$('bank40ReceiptForm').onsubmit=async e=>{e.preventDefault();
+ try{const id=$('bank40ReceiptOrder').value,stage=$('bank40ReceiptStage').value,source=$('bank40ReceiptSource').value,amount=cents($('bank40ReceiptAmount').valueAsNumber),date=$('bank40ReceiptDate').value;
+  const order=savings.banking.orders.find(o=>o.id===id);
+  if(!order||!['draft','sent'].includes(order.stage)||!['sent','credited'].includes(stage)||!validCents(amount)||amount!==order.amount||!validDate(date)||date>localDate()||date<order.created||!$('bank40ReceiptVerified').checked)throw Error('Verifica disposizione, importo esatto, stato, data e conferma della fonte.');
+  if(stage==='credited'&&source==='fineco')throw Error('Una ricevuta Fineco non dimostra l’accredito su Poste. Verifica il Libretto Smart e scegli Poste o verifica manuale.');
+  if(stage==='sent'&&source==='fineco'&&order.source!=='fineco')throw Error('La ricevuta non corrisponde al conto di origine.');
+  if(stage==='credited'&&source==='other'&&!confirm('Confermi di aver verificato personalmente l’accredito sul Libretto Smart?'))return;
+  const refHash=await bank40RefHash($('bank40ReceiptRef').value);
+  // Re-read after the asynchronous hash. A double click or another tab cannot create a duplicate.
+  const current=savings.banking.orders.find(o=>o.id===id);
+  if(!current||!['draft','sent'].includes(current.stage)||current.amount!==amount)throw Error('Disposizione già aggiornata. Ricarica il registro.');
+  const duplicate=savings.banking.receipts.find(r=>(refHash&&r.refHash===refHash&&(r.orderId!==id||r.stage===stage))||(r.orderId===id&&r.stage===stage&&r.amount===amount&&r.date===date));
+  if(duplicate)throw Error('Ricevuta già riconciliata o riferimento già usato per un altro ordine.');
+  let payments=[...savings.payments],paymentId=null,recurringChecks={...savings.recurringChecks};
+  if(stage==='credited'){
+   const matching=payments.filter(p=>p.amount===amount&&p.date===date);
+   if(matching.length){
+    if(matching.length!==1||matching[0].month!==order.month||matching[0].kind!==order.kind||savings.banking.orders.some(o=>o.paymentId===matching[0].id))throw Error('Possibile doppione: controlla il registro prima di riconciliare.');
+    if(!confirm('Esiste già un versamento identico per data, importo e mese. Collegarlo alla disposizione senza aggiungere un altro movimento?'))return;
+    paymentId=matching[0].id;
+   }else{paymentId='bank40-'+id;payments.push({id:paymentId,month:order.month,date,amount,kind:order.kind,note:'Accredito riconciliato Smart Banking'})}
+   if(order.kind==='recurring')delete recurringChecks[order.month];
+  }
+  const receipt={id:bank40Id(),orderId:id,stage,source,amount,date,refHash};
+  const next={...savings,payments,recurringChecks,banking:{...savings.banking,orders:savings.banking.orders.map(o=>o.id===id?{...o,stage,paymentId}:o),receipts:[...savings.banking.receipts,receipt]}};
+  if(persistSavings(next)){for(const key of ['bank40ReceiptAmount','bank40ReceiptRef','bank40ReceiptDate'])$(key).value='';$('bank40ReceiptVerified').checked=false;$('bank40ReceiptStage').value='unknown';bank40Analyzed=null;renderSavings();bank40Notice(stage==='credited'?'Accredito riconciliato. Il registro è aggiornato una sola volta.':'Invio registrato; in attesa di accredito.')}
+ }catch(err){$('bank40ReceiptHint').textContent=err.message}
+};
+$('bank40History').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.bank40View){const o=savings.banking.orders.find(x=>x.id===b.dataset.bank40View);if(!o)return;bank40Selected=o.id;if(Number($('year').value)!==Number(o.month.slice(0,4))){$('year').value=o.month.slice(0,4);renderData()}$('saveGuideMonth').value=o.month;renderGuide();bank40Render();$('bank40OrderPanel').scrollIntoView({behavior:'smooth'})}
+ if(b.dataset.bank40Reopen){const o=savings.banking.orders.find(x=>x.id===b.dataset.bank40Reopen&&x.stage==='credited');if(!o||!confirm('Riaprire la verifica e rimuovere soltanto la registrazione locale collegata? Non viene annullato alcun bonifico.'))return;
+  const next={...savings,payments:savings.payments.filter(p=>p.id!==o.paymentId),banking:{...savings.banking,orders:savings.banking.orders.map(x=>x.id===o.id?{...x,stage:'sent',paymentId:null}:x),receipts:savings.banking.receipts.filter(r=>r.orderId!==o.id||r.stage!=='credited')}};
+  if(persistSavings(next)){renderSavings();bank40Notice('Verifica riaperta; controlla il libretto prima di riconciliare.')}
+ }
+};
+$('bank40EnableNative').onclick=()=>{if(bank40Native())window.BpcAndroid.manageNotifications()};
+$('bank40ClearNative').onclick=()=>{if(bank40Native()&&confirm('Eliminare le notifiche locali non riconciliate?')){window.BpcAndroid.clearInbox();$('bank40NativeList').textContent='Notifiche rimosse.'}};
+let bank40Inbox=[];
+$('bank40ImportNative').onclick=()=>{if(!bank40Native())return;try{bank40Inbox=JSON.parse(window.BpcAndroid.getInbox()).slice(0,100);$('bank40NativeList').innerHTML=bank40Inbox.length?bank40Inbox.map((n,i)=>'<div class="bank40-row"><div><strong>'+safe(n.source==='fineco'?'Fineco':'Poste Italiane')+'</strong><p class="muted small">'+safe(n.text)+'</p></div><button type="button" class="secondary" data-bank40-inbox="'+i+'">Analizza</button></div>').join(''):'<p class="small muted">Nessuna notifica compatibile disponibile. Verifica i permessi Android.</p>'}catch(err){$('bank40NativeList').textContent='Notifiche non disponibili.'}};
+$('bank40NativeList').onclick=e=>{const b=e.target.closest('button[data-bank40-inbox]');if(!b)return;const n=bank40Inbox[Number(b.dataset.bank40Inbox)];if(!n||!['fineco','poste'].includes(n.source))return;$('bank40ReceiptBox').open=true;$('bank40ReceiptSource').value=n.source;$('bank40ReceiptText').value=n.text;$('bank40Analyze').click();$('bank40ReceiptBox').scrollIntoView({behavior:'smooth'})};
+
 function backupPayload(){return {app:'BustaPaga Control',version:3,records,days,controlStates,savings}}
 
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js?v=3.3.1',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker.register('./sw.js?v=4.0',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});
 load().catch(e=>{$('status').textContent='Archivio locale non disponibile: '+e.message;const message=document.createElement('p');message.className='card bad';message.setAttribute('role','alert');message.textContent='Impossibile caricare l’archivio locale: '+e.message;document.querySelector('.year-bar').after(message)});
 </script></body></html>

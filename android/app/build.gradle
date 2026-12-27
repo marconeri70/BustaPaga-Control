@@ -1,0 +1,28 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'it.bustapagacontrol.app'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'it.bustapagacontrol.app'
+        minSdk 30
+        targetSdk 35
+        versionCode 400
+        versionName '4.0'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    sourceSets { main { assets.srcDirs += layout.buildDirectory.dir('generated/webAssets').get().asFile } }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.12.1' }
+def prepareWeb = tasks.register('prepareWebAssets', Copy) {
+    from(rootProject.projectDir.parentFile) {
+        include 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'background.jpg', 'sw.js'
+    }
+    from(rootProject.file('vendor')) { include 'pdf.min.mjs', 'pdf.worker.min.mjs', 'LICENSE.pdfjs' }
+    into(layout.buildDirectory.dir('generated/webAssets'))
+    doFirst {
+        if (!rootProject.file('vendor/pdf.min.mjs').exists() || !rootProject.file('vendor/pdf.worker.min.mjs').exists()) {
+            throw new GradleException('Eseguire prima android/prepare-assets.sh')
+        }
+    }
+}
+tasks.named('preBuild').configure { dependsOn prepareWeb }
